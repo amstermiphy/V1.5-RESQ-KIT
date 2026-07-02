@@ -1,0 +1,4329 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RESQ-KIT — Siap Siaga, Siap Selamat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Work+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        /* -- field-manual palette: survey paper + rescue signage -- */
+        --navy: #2b3c22; /* deep pine ink — primary dark */
+        --navy-deep: #172112; /* near-black pine — deepest bg */
+        --sand: #e3dbb9; /* khaki manual paper */
+        --sand-light: #f2ecd4; /* lighter card paper */
+        --coral: #c94a22; /* burnt safety-orange */
+        --coral-deep: #a03a1a; /* deeper burnt orange */
+        --signal: #e3a73b; /* rescue-vest ochre */
+        --river: #3e7690; /* survey-map steel blue */
+        --plum: #7a5490; /* muted plum — 4th quiz tier */
+        --line: rgba(43, 60, 34, 0.22);
+        --stitch: rgba(43, 60, 34, 0.32);
+        --ink: #2b3c22;
+        --safe: #3f7a49;
+        --safe-deep: #2a5a33;
+        --sky-top: #ece4c4;
+        --sky-bottom: #ded2a4;
+        --hill-far: #b7c084;
+        --hill-near: #97a967;
+        --hill-base: #7c8f4f;
+        --water: #5b93ac;
+        --paper-fold: #d9d0ac;
+        --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+        --font-body:
+          "Work Sans", system-ui, -apple-system, "Helvetica Neue", Arial,
+          sans-serif;
+        --font-mono: "Space Mono", "Consolas", monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        background: var(--sand-light);
+        color: var(--ink);
+        background-image:
+          radial-gradient(
+            circle at 22% 8%,
+            rgba(43, 60, 34, 0.05),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 82% 64%,
+            rgba(62, 118, 144, 0.06),
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 1.5px 1.5px,
+            rgba(43, 60, 34, 0.09) 1.5px,
+            transparent 0
+          );
+        background-size:
+          auto,
+          auto,
+          26px 26px;
+      }
+      a {
+        color: inherit;
+      }
+      ::selection {
+        background: var(--signal);
+        color: var(--navy-deep);
+      }
+      /* recurring "field kit" motifs */
+      .stamp {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        border: 2px solid currentColor;
+        position: relative;
+      }
+      .stamp::before {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border-radius: 50%;
+        border: 1px dashed currentColor;
+        opacity: 0.55;
+      }
+
+      /* ===== NAVBAR ===== */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--navy);
+        background-image: repeating-linear-gradient(
+          -55deg,
+          rgba(243, 236, 221, 0.025) 0px,
+          rgba(243, 236, 221, 0.025) 1px,
+          transparent 1px,
+          transparent 7px
+        );
+        border-bottom: 3px dashed rgba(243, 236, 221, 0.3);
+        box-shadow: 0 4px 18px rgba(13, 33, 40, 0.25);
+      }
+      .nav-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+        height: 68px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-family: var(--font-display);
+        font-weight: 700;
+        color: var(--sand-light);
+        font-size: 1.28rem;
+        letter-spacing: 0.2px;
+        cursor: pointer;
+        user-select: none;
+      }
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+        background: var(--coral);
+        color: var(--sand-light);
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 0.72rem;
+        transform: rotate(-8deg);
+        flex: none;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--font-mono);
+        font-weight: 400;
+        font-size: 0.58rem;
+        color: var(--signal);
+        letter-spacing: 1.5px;
+        margin-top: 1px;
+      }
+
+      .nav-menu {
+        display: flex;
+        align-items: flex-end;
+        gap: 2px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        height: 100%;
+      }
+      .nav-menu li {
+        height: 100%;
+        display: flex;
+        align-items: flex-end;
+      }
+      .nav-menu li button {
+        background: none;
+        border: none;
+        border-top: 2px solid transparent;
+        cursor: pointer;
+        font-family: var(--font-body);
+        font-size: 0.91rem;
+        font-weight: 600;
+        color: rgba(243, 236, 221, 0.72);
+        padding: 10px 16px 13px;
+        position: relative;
+        transition:
+          color 0.18s ease,
+          background 0.18s ease,
+          transform 0.15s ease;
+        letter-spacing: 0.2px;
+      }
+      .nav-menu li button:hover {
+        color: var(--sand-light);
+        transform: translateY(-1px);
+      }
+      .nav-menu li button.active {
+        color: var(--signal);
+        background: rgba(243, 236, 221, 0.06);
+        border-top-color: var(--signal);
+      }
+      .nav-menu li button .tag {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        opacity: 0.65;
+        margin-bottom: 2px;
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .btn-login {
+        font-family: var(--font-body);
+        font-weight: 700;
+        font-size: 0.88rem;
+        background: transparent;
+        color: var(--sand-light);
+        border: 1.5px dashed rgba(243, 236, 221, 0.4);
+        border-radius: 3px 12px 3px 12px;
+        padding: 9px 18px;
+        cursor: pointer;
+        transition: all 0.18s ease;
+      }
+      .btn-login:hover {
+        border-color: var(--signal);
+        color: var(--signal);
+      }
+      .btn-signup {
+        font-family: var(--font-body);
+        font-weight: 700;
+        font-size: 0.88rem;
+        background: var(--coral);
+        color: #fff;
+        border: 1.5px solid var(--coral);
+        border-radius: 12px 3px 12px 3px;
+        padding: 9px 18px;
+        cursor: pointer;
+        transition: all 0.18s ease;
+        box-shadow: 2px 2px 0 var(--navy-deep);
+      }
+      .btn-signup:hover {
+        background: var(--coral-deep);
+        border-color: var(--coral-deep);
+        transform: translate(-1px, -1px);
+        box-shadow: 3px 3px 0 var(--navy-deep);
+      }
+
+      .hamburger {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+      }
+      .hamburger span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: var(--sand-light);
+        margin: 5px 0;
+      }
+
+      @media (max-width: 880px) {
+        .nav-menu {
+          position: absolute;
+          top: 68px;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          align-items: stretch;
+          background: var(--navy);
+          padding: 8px 16px 16px;
+          display: none;
+          gap: 2px;
+          border-bottom: 3px solid var(--coral);
+        }
+        .nav-menu.open {
+          display: flex;
+        }
+        .nav-menu li button {
+          width: 100%;
+          text-align: left;
+        }
+        .nav-right {
+          display: none;
+        }
+        .nav-right.open {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 8px;
+          padding: 0 16px 16px;
+          background: var(--navy);
+        }
+        .hamburger {
+          display: block;
+        }
+      }
+
+      /* ===== PAGE WRAP ===== */
+      .page {
+        display: none;
+      }
+      .page.active {
+        display: block;
+      }
+      .shell {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* ===== HERO ===== */
+      .hero {
+        padding: 64px 0 48px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero .shell {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        color: var(--coral-deep);
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: 1px dashed var(--coral-deep);
+        border-radius: 3px 10px 3px 10px;
+        padding: 5px 11px 5px 8px;
+        background: rgba(201, 74, 34, 0.06);
+      }
+      .eyebrow::before {
+        content: "▲";
+        font-size: 0.6rem;
+        display: inline-block;
+      }
+      .hero h1 {
+        font-family: var(--font-display);
+        font-optical-sizing: auto;
+        font-weight: 600;
+        font-size: clamp(2.3rem, 4.4vw, 3.6rem);
+        line-height: 1.05;
+        letter-spacing: -0.01em;
+        margin: 18px 0 18px;
+        color: var(--navy);
+      }
+      .hero h1 em {
+        font-style: italic;
+        font-weight: 600;
+        color: var(--coral-deep);
+        position: relative;
+      }
+      .hero p.lead {
+        font-size: 1.06rem;
+        line-height: 1.7;
+        color: #3a4f34;
+        max-width: 46ch;
+      }
+      .hero-ctas {
+        display: flex;
+        gap: 12px;
+        margin-top: 28px;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        background: var(--coral);
+        color: #fff;
+        border: none;
+        border-radius: 4px 14px 4px 14px;
+        padding: 13px 24px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        cursor: pointer;
+        box-shadow: 3px 3px 0 var(--navy-deep);
+        transition: transform 0.15s ease;
+      }
+      .btn-primary:hover {
+        transform: translate(-2px, -2px);
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--navy);
+        border: 1.5px dashed var(--line);
+        border-radius: 14px 4px 14px 4px;
+        padding: 13px 24px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: border-color 0.15s ease;
+      }
+      .btn-ghost:hover {
+        border-color: var(--navy);
+      }
+
+      .hero-diorama {
+        background: var(--navy);
+        background-image:
+          radial-gradient(
+            circle at 50% 0%,
+            rgba(227, 167, 59, 0.14),
+            transparent 55%
+          ),
+          repeating-radial-gradient(
+            circle at 30px 190px,
+            rgba(243, 236, 221, 0.05) 0px,
+            transparent 1px 26px
+          );
+        border-radius: 6px 22px 6px 22px;
+        padding: 26px 24px 20px;
+        position: relative;
+        box-shadow: 0 20px 50px rgba(13, 33, 40, 0.28);
+        transform: rotate(1.4deg);
+      }
+      .hero-diorama-tape {
+        position: absolute;
+        width: 58px;
+        height: 20px;
+        background: rgba(227, 167, 59, 0.85);
+        box-shadow: 0 2px 4px rgba(13, 33, 40, 0.25);
+      }
+      .hero-diorama-tape.tape-a {
+        top: -10px;
+        left: 24px;
+        transform: rotate(-7deg);
+      }
+      .hero-diorama-tape.tape-b {
+        bottom: -10px;
+        right: 34px;
+        transform: rotate(5deg);
+      }
+      .hero-diorama-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        letter-spacing: 1px;
+        color: rgba(243, 236, 221, 0.55);
+        border-bottom: 1px dashed rgba(243, 236, 221, 0.22);
+        padding-bottom: 12px;
+        margin-bottom: 6px;
+      }
+      .hero-diorama-code {
+        color: var(--signal);
+      }
+      .hero-route-sketch {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .hero-diorama-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        margin-top: 4px;
+        padding-top: 12px;
+        border-top: 1px dashed rgba(243, 236, 221, 0.22);
+      }
+      .hero-diorama-legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        color: rgba(243, 236, 221, 0.68);
+        letter-spacing: 0.4px;
+      }
+      .hero-diorama-legend i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+      .hero-stamp {
+        position: absolute;
+        bottom: 16px;
+        right: 18px;
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        border: 2px solid rgba(227, 167, 59, 0.75);
+        transform: rotate(-14deg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-mono);
+        font-size: 0.52rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        color: rgba(227, 167, 59, 0.85);
+        text-align: center;
+        line-height: 1.3;
+        opacity: 0.9;
+      }
+      .hero-stamp::before {
+        content: "";
+        position: absolute;
+        inset: 5px;
+        border-radius: 50%;
+        border: 1px dashed rgba(227, 167, 59, 0.55);
+      }
+      .diorama-caption {
+        color: rgba(243, 236, 221, 0.5);
+        font-size: 0.72rem;
+        margin-top: 16px;
+        font-family: var(--font-mono);
+        text-align: left;
+      }
+
+      /* ===== SECTION GENERIC ===== */
+      .section {
+        padding: 56px 0;
+      }
+      .section-head {
+        max-width: 62ch;
+        margin-bottom: 36px;
+      }
+      .section-head .eyebrow {
+        margin-bottom: 10px;
+      }
+      .section-head h2 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: clamp(1.6rem, 3vw, 2.3rem);
+        letter-spacing: -0.005em;
+        color: var(--navy);
+        margin: 8px 0 10px;
+      }
+      .section-head p {
+        color: #3a4f34;
+        line-height: 1.65;
+      }
+
+      .divider {
+        height: 0;
+        border-top: 1px dashed var(--stitch);
+        margin: 0;
+      }
+
+      /* ===== MATERI PAGE ===== */
+      .materi-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px 18px;
+      }
+      .materi-card {
+        background: var(--sand-light);
+        border: 1px solid var(--line);
+        border-radius: 2px 16px 2px 16px;
+        padding: 22px 22px 20px;
+        transition:
+          transform 0.18s ease,
+          box-shadow 0.18s ease,
+          border-color 0.18s ease;
+        cursor: pointer;
+        position: relative;
+        box-shadow: 3px 4px 0 rgba(43, 60, 34, 0.06);
+      }
+      .materi-card:nth-child(odd) {
+        transform: rotate(-0.6deg);
+      }
+      .materi-card:nth-child(even) {
+        transform: rotate(0.6deg);
+      }
+      .materi-card:hover {
+        transform: translateY(-3px) rotate(0deg);
+        box-shadow: 4px 8px 0 rgba(43, 60, 34, 0.09);
+        border-color: var(--coral);
+      }
+      .materi-card::before {
+        content: "";
+        position: absolute;
+        top: -6px;
+        left: 22px;
+        width: 16px;
+        height: 12px;
+        background: rgba(227, 167, 59, 0.75);
+        transform: rotate(-4deg);
+      }
+      .materi-card .num {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--coral-deep);
+        border: 1px dashed var(--coral-deep);
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 3px 8px 3px 8px;
+        margin-bottom: 14px;
+        transform: rotate(-1.5deg);
+      }
+      .materi-card h3 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 1.14rem;
+        margin: 0 0 8px;
+        color: var(--navy);
+      }
+      .materi-card p {
+        font-size: 0.9rem;
+        color: #47593a;
+        line-height: 1.6;
+        margin: 0 0 12px;
+      }
+      .materi-card .meta {
+        font-size: 0.72rem;
+        color: var(--river);
+        font-weight: 700;
+        display: flex;
+        gap: 10px;
+        font-family: var(--font-mono);
+        border-top: 1px dashed var(--line);
+        padding-top: 10px;
+      }
+
+      .materi-banner {
+        margin-top: 44px;
+        background: var(--navy);
+        background-image: repeating-linear-gradient(
+          -55deg,
+          rgba(243, 236, 221, 0.02) 0px,
+          rgba(243, 236, 221, 0.02) 1px,
+          transparent 1px,
+          transparent 8px
+        );
+        border-radius: 4px 20px 4px 20px;
+        padding: 32px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 24px;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .materi-banner::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 0 34px 34px 0;
+        border-color: transparent var(--paper-fold) transparent transparent;
+        opacity: 0.9;
+      }
+      .materi-banner h3 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        color: var(--sand-light);
+        font-size: 1.3rem;
+        margin: 0 0 8px;
+      }
+      .materi-banner p {
+        color: rgba(243, 236, 221, 0.7);
+        margin: 0;
+        font-size: 0.92rem;
+        line-height: 1.6;
+        max-width: 50ch;
+      }
+
+      /* ===== LAB SIMULASI v2 ===== */
+      .lab-shell {
+        position: relative;
+      }
+      .lab-screen {
+        display: none;
+      }
+      .lab-screen.active {
+        display: block;
+      }
+
+      /* --- INTRO --- */
+      .lab-intro {
+        background: linear-gradient(
+          155deg,
+          var(--navy) 0%,
+          var(--navy-deep) 100%
+        );
+        border-radius: 6px 30px 6px 30px;
+        padding: 54px 36px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(13, 33, 40, 0.3);
+        border: 1px solid rgba(227, 167, 59, 0.25);
+      }
+      .lab-intro::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            circle at 18% 116%,
+            rgba(227, 167, 59, 0.16),
+            transparent 42%
+          ),
+          radial-gradient(
+            circle at 86% -10%,
+            rgba(201, 74, 34, 0.18),
+            transparent 40%
+          ),
+          repeating-radial-gradient(
+            circle at 50% 42%,
+            transparent 0px,
+            transparent 44px,
+            rgba(243, 236, 221, 0.035) 45px
+          );
+        pointer-events: none;
+      }
+      .lab-intro-inner {
+        position: relative;
+        max-width: 560px;
+        margin: 0 auto;
+      }
+      .lab-intro-mark {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: transparent;
+        margin: 0 auto 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        color: var(--signal);
+        font-size: 0.72rem;
+        letter-spacing: 0.5px;
+        transform: rotate(-6deg);
+        border: 2px solid var(--signal);
+        position: relative;
+      }
+      .lab-intro-mark::before {
+        content: "";
+        position: absolute;
+        inset: 5px;
+        border-radius: 50%;
+        border: 1px dashed rgba(227, 167, 59, 0.6);
+      }
+      .lab-intro h2 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        color: var(--sand-light);
+        font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+        margin: 0 0 4px;
+      }
+      .lab-intro .sub-brand {
+        font-family: var(--font-mono);
+        color: var(--signal);
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 3px;
+        display: block;
+        margin-bottom: 18px;
+      }
+      .lab-intro p.desc {
+        color: rgba(243, 236, 221, 0.75);
+        font-size: 0.96rem;
+        line-height: 1.7;
+        margin: 0 0 28px;
+      }
+
+      .lab-badges {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+      }
+      .lab-badge {
+        background: rgba(243, 236, 221, 0.06);
+        border: 1px dashed rgba(243, 236, 221, 0.25);
+        border-radius: 3px 12px 3px 12px;
+        padding: 14px 18px;
+        min-width: 120px;
+        color: var(--sand-light);
+      }
+      .lab-badge .ico {
+        font-size: 1.3rem;
+        display: block;
+        margin-bottom: 6px;
+      }
+      .lab-badge .num {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 1.15rem;
+        display: block;
+      }
+      .lab-badge .lbl {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        color: rgba(243, 236, 221, 0.6);
+        font-weight: 600;
+      }
+
+      .lab-section-label {
+        text-align: left;
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        font-weight: 700;
+        color: var(--signal);
+        letter-spacing: 1.5px;
+        margin: 0 0 8px;
+      }
+
+      .lab-mode-select {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 22px;
+        text-align: left;
+      }
+      .lab-mode-select.last {
+        margin-bottom: 30px;
+      }
+      .lab-mode-card {
+        background: rgba(243, 236, 221, 0.05);
+        border: 1.5px dashed rgba(243, 236, 221, 0.25);
+        border-radius: 4px 14px 4px 14px;
+        padding: 18px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        position: relative;
+      }
+      .lab-mode-card:hover {
+        border-color: rgba(227, 167, 59, 0.55);
+      }
+      .lab-mode-card.selected {
+        border-color: var(--signal);
+        border-style: solid;
+        background: rgba(227, 167, 59, 0.1);
+      }
+      .lab-mode-card.selected::after {
+        content: "✓ dipilih";
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        font-family: var(--font-mono);
+        font-size: 0.6rem;
+        color: var(--signal);
+        letter-spacing: 0.5px;
+      }
+      .lab-mode-card .m-ico {
+        font-size: 1.3rem;
+        margin-bottom: 8px;
+        display: block;
+      }
+      .lab-mode-card .m-title {
+        font-weight: 700;
+        color: var(--sand-light);
+        font-size: 0.92rem;
+        display: block;
+        margin-bottom: 3px;
+      }
+      .lab-mode-card .m-desc {
+        font-size: 0.76rem;
+        color: rgba(243, 236, 221, 0.6);
+        line-height: 1.5;
+      }
+
+      .lab-cta-row {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+      .btn-mission {
+        background: linear-gradient(95deg, var(--coral), var(--coral-deep));
+        color: #fff;
+        border: none;
+        border-radius: 6px 22px 6px 22px;
+        padding: 16px 38px;
+        font-weight: 800;
+        font-size: 1.02rem;
+        cursor: pointer;
+        box-shadow: 0 10px 24px rgba(160, 58, 26, 0.4);
+        transition: transform 0.15s ease;
+        font-family: var(--font-body);
+      }
+      .btn-mission:hover {
+        transform: translateY(-2px);
+      }
+      .btn-diagram {
+        background: none;
+        border: none;
+        color: rgba(243, 236, 221, 0.65);
+        font-size: 0.84rem;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: var(--font-body);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .btn-diagram:hover {
+        color: var(--signal);
+      }
+      .lab-intro-foot {
+        margin-top: 18px;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: rgba(243, 236, 221, 0.4);
+      }
+
+      /* --- MAP --- */
+      .lab-map-layout {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 24px;
+        align-items: start;
+      }
+      .lab-map-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+      .lab-map-topbar .brand-mini {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .lab-map-topbar .brand-mini .dot {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: transparent;
+        border: 1.5px solid var(--coral);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--coral-deep);
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 0.56rem;
+        transform: rotate(-6deg);
+      }
+      .lab-map-topbar .brand-mini span {
+        font-family: var(--font-display);
+        font-weight: 600;
+        color: var(--navy);
+        font-size: 0.98rem;
+      }
+      .lab-scenario-pill {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        font-weight: 700;
+        color: var(--coral-deep);
+        border: 1px dashed var(--coral-deep);
+        border-radius: 3px 9px 3px 9px;
+        padding: 4px 10px;
+        background: rgba(201, 74, 34, 0.06);
+        letter-spacing: 0.5px;
+      }
+      .lab-points {
+        background: var(--sand-light);
+        border: 1.5px dashed var(--signal);
+        color: var(--navy);
+        border-radius: 3px 14px 3px 14px;
+        padding: 6px 14px;
+        font-weight: 800;
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .btn-exit-lab {
+        background: none;
+        border: 1.5px dashed var(--line);
+        border-radius: 3px 10px 3px 10px;
+        padding: 7px 13px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #4a5c3f;
+        cursor: pointer;
+      }
+
+      .lab-stage {
+        position: relative;
+        border-radius: 6px 24px 6px 24px;
+        overflow: hidden;
+        min-height: 480px;
+        background: radial-gradient(
+          ellipse at 50% 0%,
+          var(--sky-top),
+          var(--sky-bottom) 60%
+        );
+        box-shadow: 0 16px 40px rgba(21, 50, 63, 0.18);
+        border: 1px solid var(--line);
+      }
+      .lab-stage::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: repeating-radial-gradient(
+          circle at 78% 18%,
+          transparent 0px,
+          transparent 30px,
+          rgba(43, 60, 34, 0.05) 31px
+        );
+        pointer-events: none;
+      }
+      .lab-stage .hill {
+        position: absolute;
+        left: -8%;
+        width: 116%;
+      }
+      .lab-stage .hill.h1 {
+        height: 40%;
+        bottom: 0;
+        background: var(--hill-far);
+        opacity: 0.65;
+        border-radius: 48% 52% 0 0/100% 100% 0 0;
+      }
+      .lab-stage .hill.h2 {
+        height: 27%;
+        bottom: 0;
+        background: var(--hill-near);
+        opacity: 0.8;
+        border-radius: 58% 42% 0 0/100% 100% 0 0;
+      }
+      .lab-stage .hill.h3 {
+        height: 15%;
+        bottom: 0;
+        background: var(--hill-base);
+        border-radius: 40% 60% 0 0/100% 100% 0 0;
+      }
+      .lab-stage .river-bend {
+        position: absolute;
+        right: -6%;
+        bottom: 0;
+        width: 46%;
+        height: 62%;
+        background: var(--water);
+        opacity: 0.5;
+        border-radius: 68% 0 0 0/84% 0 0 0;
+      }
+      .lab-map-edges {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .lab-map-edges line {
+        transition:
+          stroke 0.25s ease,
+          opacity 0.25s ease;
+      }
+
+      .map-node {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        font-family: var(--font-body);
+      }
+      .map-node .node-circle {
+        width: 50px;
+        height: 50px;
+        border-radius: 46% 54% 58% 42% / 50% 46% 54% 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.28rem;
+        background: #b9c3a2;
+        border: 3px solid #f2ecd4;
+        box-shadow: 0 4px 10px rgba(21, 50, 63, 0.22);
+        transition: all 0.18s ease;
+      }
+      .map-node:not(.locked):hover .node-circle {
+        transform: rotate(-6deg) scale(1.05);
+      }
+      .map-node .node-label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        font-family: var(--font-mono);
+        color: var(--navy);
+        background: rgba(242, 236, 212, 0.92);
+        padding: 2px 8px;
+        border-radius: 2px 7px 2px 7px;
+        white-space: nowrap;
+        border: 1px dashed rgba(43, 60, 34, 0.25);
+      }
+      .map-node.locked {
+        cursor: not-allowed;
+        opacity: 0.55;
+      }
+      .map-node.locked .node-circle {
+        background: #aab8bc;
+      }
+      .map-node.visited .node-circle {
+        background: var(--safe);
+        color: #fff;
+      }
+      .map-node.current .node-circle {
+        background: var(--signal);
+        box-shadow:
+          0 0 0 6px rgba(255, 200, 69, 0.3),
+          0 4px 10px rgba(21, 50, 63, 0.25);
+        animation: nodePulse 1.6s ease-in-out infinite;
+      }
+      .map-node.start .node-circle {
+        background: var(--navy);
+        color: var(--signal);
+      }
+      .map-node.danger .node-circle {
+        background: var(--coral-deep);
+        color: #fff;
+      }
+      .map-node.danger .node-circle::after {
+        content: "⚠️";
+        position: absolute;
+        transform: translate(14px, -16px);
+        font-size: 0.85rem;
+      }
+      .map-node.end .node-circle {
+        background: var(--safe-deep);
+        color: #fff;
+      }
+      @keyframes nodePulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.07);
+        }
+      }
+
+      .map-tooltip {
+        position: absolute;
+        left: 50%;
+        bottom: 14px;
+        transform: translateX(-50%);
+        background: var(--navy);
+        color: var(--sand-light);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 8px 16px;
+        border-radius: 3px 14px 3px 14px;
+        box-shadow: 0 6px 16px rgba(13, 33, 40, 0.3);
+        white-space: nowrap;
+      }
+      .map-legend {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        background: rgba(242, 236, 212, 0.88);
+        border: 1px dashed var(--line);
+        border-radius: 3px 10px 3px 10px;
+        padding: 8px 12px;
+        font-family: var(--font-mono);
+        font-size: 0.64rem;
+        color: var(--navy);
+        font-weight: 700;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        max-width: 200px;
+      }
+      .map-legend .lg {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .map-legend .sw {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .lab-narrative {
+        margin-top: 16px;
+        background: var(--sand-light);
+        border: 1px solid var(--line);
+        border-left: 3px dashed var(--coral);
+        border-radius: 3px 12px 3px 12px;
+        padding: 16px 18px;
+        font-size: 0.9rem;
+        line-height: 1.65;
+        color: #33472b;
+        transition:
+          background 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .lab-narrative.narrative-danger {
+        border-left-color: var(--coral-deep);
+        background: #fbe6de;
+        color: #6b2c14;
+      }
+      .lab-narrative small {
+        display: block;
+        margin-top: 6px;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        color: var(--coral-deep);
+      }
+
+      .quiz-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(13, 33, 40, 0.55);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        border-radius: 18px;
+        z-index: 5;
+        overflow-y: auto;
+      }
+      .quiz-overlay.open {
+        display: flex;
+      }
+      .quiz-card {
+        background: var(--sand-light);
+        border-radius: 4px 20px 4px 20px;
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--coral);
+        padding: 24px;
+        width: 100%;
+        max-width: 440px;
+        box-shadow: 0 24px 50px rgba(13, 33, 40, 0.35);
+        transform: rotate(-0.5deg);
+        margin: auto;
+      }
+      .quiz-card.is-danger {
+        border-left-color: var(--coral-deep);
+      }
+      .quiz-card .q-eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        font-weight: 700;
+        color: var(--coral-deep);
+        letter-spacing: 1.5px;
+        margin-bottom: 8px;
+      }
+      .quiz-scenario {
+        font-size: 0.8rem;
+        line-height: 1.6;
+        color: #33472b;
+        background: rgba(62, 118, 144, 0.08);
+        border-left: 3px solid var(--river);
+        border-radius: 2px 10px 2px 10px;
+        padding: 10px 12px;
+        margin-bottom: 9px;
+      }
+      .quiz-ipa {
+        font-size: 0.76rem;
+        line-height: 1.55;
+        color: var(--safe-deep);
+        background: rgba(63, 122, 73, 0.08);
+        border-left: 3px solid var(--safe);
+        border-radius: 2px 10px 2px 10px;
+        padding: 9px 12px;
+        margin-bottom: 12px;
+      }
+      .quiz-warning-note {
+        font-size: 0.78rem;
+        line-height: 1.55;
+        font-weight: 700;
+        color: var(--coral-deep);
+        background: rgba(201, 74, 34, 0.12);
+        border: 1.5px dashed var(--coral-deep);
+        border-radius: 3px 10px 3px 10px;
+        padding: 9px 12px;
+        margin-bottom: 12px;
+      }
+      .quiz-card .q {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 1rem;
+        margin-bottom: 14px;
+        color: var(--navy);
+        line-height: 1.45;
+      }
+      .quiz-opt {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        text-align: left;
+        background: #fff;
+        border: 1.5px solid var(--line);
+        color: var(--navy);
+        border-radius: 3px 10px 3px 10px;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+        cursor: pointer;
+        font-size: 0.82rem;
+        font-family: var(--font-body);
+        font-weight: 600;
+        line-height: 1.4;
+        transition:
+          border-color 0.15s ease,
+          transform 0.1s ease;
+      }
+      .quiz-opt:hover:not(:disabled) {
+        border-color: var(--coral);
+        transform: translateX(2px);
+      }
+      .quiz-opt:disabled {
+        cursor: default;
+      }
+      .quiz-opt .opt-label {
+        font-family: var(--font-mono);
+        font-weight: 800;
+        color: var(--navy);
+        min-width: 18px;
+      }
+      .quiz-opt .opt-pts {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        font-weight: 800;
+        padding: 3px 9px;
+        border-radius: 20px;
+        white-space: nowrap;
+        visibility: hidden;
+      }
+      .quiz-opt.revealed .opt-pts {
+        visibility: visible;
+      }
+      .quiz-opt.pts-25 .opt-pts {
+        background: var(--signal);
+        color: #3a2c05;
+      }
+      .quiz-opt.pts-20 .opt-pts {
+        background: var(--safe);
+        color: #fff;
+      }
+      .quiz-opt.pts-15 .opt-pts {
+        background: var(--river);
+        color: #fff;
+      }
+      .quiz-opt.pts-10 .opt-pts {
+        background: var(--plum);
+        color: #fff;
+      }
+      .quiz-opt.chosen.pts-25 {
+        border-color: var(--signal);
+        background: #fff8e6;
+        border-width: 2.5px;
+      }
+      .quiz-opt.chosen.pts-20 {
+        border-color: var(--safe);
+        background: #eaf5ec;
+        border-width: 2.5px;
+      }
+      .quiz-opt.chosen.pts-15 {
+        border-color: var(--river);
+        background: #e9f2f6;
+        border-width: 2.5px;
+      }
+      .quiz-opt.chosen.pts-10 {
+        border-color: var(--plum);
+        background: #f3ecf7;
+        border-width: 2.5px;
+      }
+      .quiz-feedback {
+        font-size: 0.82rem;
+        color: #4a5c3f;
+        margin: 10px 0 4px;
+        line-height: 1.5;
+        border-top: 1px dashed var(--line);
+        padding-top: 10px;
+      }
+      .quiz-feedback.tier-gold {
+        color: #8a5a00;
+      }
+      .quiz-feedback.tier-green {
+        color: var(--safe-deep);
+      }
+      .quiz-feedback.tier-blue {
+        color: var(--river);
+      }
+      .quiz-feedback.tier-plum {
+        color: var(--plum);
+      }
+      .btn-continue {
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      .lab-sidebar {
+        position: sticky;
+        top: 88px;
+      }
+      .stat-card {
+        background: var(--sand-light);
+        border: 1px solid var(--line);
+        border-radius: 3px 16px 3px 16px;
+        padding: 20px;
+        margin-bottom: 16px;
+        position: relative;
+      }
+      .stat-card::before {
+        content: "";
+        position: absolute;
+        top: -4px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 30px;
+        height: 8px;
+        background: var(--line);
+        border-radius: 2px;
+        opacity: 0.5;
+      }
+      .stat-card h4 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin: 0 0 12px;
+        color: var(--navy);
+      }
+      .stat-numbers {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .stat-num-card {
+        background: #fff;
+        border: 1px dashed var(--line);
+        border-radius: 3px 12px 3px 12px;
+        padding: 16px;
+        text-align: center;
+      }
+      .stat-num-card .n {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.7rem;
+        color: var(--coral-deep);
+        display: block;
+      }
+      .stat-num-card .l {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        color: #4a5c3f;
+        font-weight: 700;
+      }
+      .stat-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+        font-size: 0.85rem;
+      }
+      .stat-row .lbl {
+        color: #4a5c3f;
+      }
+      .stat-row .val {
+        font-weight: 800;
+        color: var(--coral-deep);
+        font-family: var(--font-mono);
+      }
+      .bar-track {
+        height: 8px;
+        background: var(--sand);
+        border-radius: 3px;
+        overflow: hidden;
+        margin-bottom: 14px;
+        background-image: repeating-linear-gradient(
+          90deg,
+          rgba(43, 60, 34, 0.08) 0px,
+          rgba(43, 60, 34, 0.08) 1px,
+          transparent 1px,
+          transparent 8px
+        );
+      }
+      .bar-track:last-child {
+        margin-bottom: 0;
+      }
+      .bar-fill {
+        height: 100%;
+        background: var(--coral);
+        border-radius: 3px;
+        transition: width 0.3s ease;
+      }
+
+      .route-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      .route-chip {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 2px 9px 2px 9px;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        border: 1px dashed rgba(255, 255, 255, 0.4);
+      }
+
+      /* --- RESULT --- */
+      .lab-result {
+        max-width: 560px;
+        margin: 0 auto;
+        background: var(--sand-light);
+        border: 1px solid var(--line);
+        border-radius: 6px 26px 6px 26px;
+        padding: 44px 36px;
+        text-align: center;
+        box-shadow: 0 20px 50px rgba(21, 50, 63, 0.14);
+      }
+      .result-icon {
+        width: 78px;
+        height: 78px;
+        border-radius: 50%;
+        margin: 0 auto 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: #fff;
+        border: 3px solid rgba(255, 255, 255, 0.55);
+        transform: rotate(-6deg);
+        position: relative;
+        font-family: var(--font-mono);
+      }
+      .result-icon::before {
+        content: "";
+        position: absolute;
+        inset: 6px;
+        border-radius: 50%;
+        border: 1px dashed rgba(255, 255, 255, 0.6);
+      }
+      .result-icon.win {
+        background: var(--safe);
+      }
+      .result-icon.fail {
+        background: var(--coral-deep);
+      }
+      .lab-result h2 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 1.6rem;
+        color: var(--navy);
+        margin: 0 0 4px;
+      }
+      .lab-result .res-sub {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        color: #4a5c3f;
+        margin-bottom: 26px;
+        display: block;
+      }
+      .res-stat-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .res-card {
+        background: #fff;
+        border: 1px dashed var(--line);
+        border-radius: 3px 14px 3px 14px;
+        padding: 16px;
+      }
+      .res-card .n {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.8rem;
+        color: var(--coral-deep);
+        display: block;
+      }
+      .res-card .l {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: #4a5c3f;
+        font-weight: 700;
+      }
+      .res-profile {
+        background: #fff;
+        border: 1px dashed var(--line);
+        border-radius: 3px 14px 3px 14px;
+        padding: 18px;
+        text-align: left;
+        margin-bottom: 18px;
+      }
+      .res-profile h4 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 0.92rem;
+        margin: 0 0 14px;
+        color: var(--navy);
+      }
+      .res-profile .stat-row .val {
+        color: var(--river);
+      }
+      .res-route {
+        text-align: left;
+        margin-bottom: 26px;
+      }
+      .res-route h4 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 0.92rem;
+        margin: 0 0 10px;
+        color: var(--navy);
+      }
+      .res-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      /* ===== PANDUAN ARDUINO ===== */
+      .guide-grid {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 36px;
+      }
+      .guide-toc {
+        position: sticky;
+        top: 88px;
+        align-self: start;
+      }
+      .guide-toc ul {
+        list-style: none;
+        padding: 0 0 0 18px;
+        margin: 0;
+        border-left: 2px dashed var(--line);
+        position: relative;
+      }
+      .guide-toc ul::before {
+        content: "";
+        position: absolute;
+        left: -4px;
+        top: 6px;
+        bottom: 6px;
+        width: 6px;
+        background-image: radial-gradient(
+          circle,
+          var(--sand-light) 2.2px,
+          transparent 2.3px
+        );
+        background-size: 6px 20px;
+        background-repeat: repeat-y;
+      }
+      .guide-toc li a {
+        display: block;
+        padding: 9px 0 9px 4px;
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: #4a5c3f;
+        text-decoration: none;
+        border-left: 2px solid transparent;
+        margin-left: -2px;
+      }
+      .guide-toc li a:hover {
+        color: var(--coral-deep);
+        border-left-color: var(--coral);
+      }
+
+      .step-card {
+        display: grid;
+        grid-template-columns: 46px 1fr;
+        gap: 16px;
+        margin-bottom: 30px;
+        scroll-margin-top: 88px;
+      }
+      .step-num {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: var(--navy);
+        color: var(--signal);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 1.05rem;
+        transform: rotate(-5deg);
+        border: 2px solid rgba(227, 167, 59, 0.4);
+        position: relative;
+      }
+      .step-num::before {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border-radius: 50%;
+        border: 1px dashed rgba(227, 167, 59, 0.4);
+      }
+      .step-body h3 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 1.12rem;
+        margin: 2px 0 8px;
+        color: var(--navy);
+      }
+      .step-body p {
+        font-size: 0.92rem;
+        color: #3a5663;
+        line-height: 1.68;
+        margin: 0 0 10px;
+      }
+      .step-body ul {
+        margin: 0 0 10px;
+        padding-left: 20px;
+        color: #3a5663;
+        font-size: 0.9rem;
+        line-height: 1.7;
+      }
+      .code-block {
+        background: var(--navy-deep);
+        color: #cfe8d8;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        border-radius: 10px;
+        padding: 16px 18px;
+        overflow-x: auto;
+        line-height: 1.6;
+        white-space: pre;
+      }
+      .code-block .c-kw {
+        color: #ff9d7a;
+      }
+      .code-block .c-fn {
+        color: #7fc4e8;
+      }
+      .code-block .c-str {
+        color: #c8e08a;
+      }
+      .code-block .c-cm {
+        color: #6e8a93;
+      }
+
+      .wiring-note {
+        background: #fff7e8;
+        border: 1px solid #f0d69a;
+        border-radius: 10px;
+        padding: 14px 16px;
+        font-size: 0.85rem;
+        color: #6b5419;
+        margin-bottom: 12px;
+      }
+      .wiring-note b {
+        color: var(--coral-deep);
+      }
+
+      /* ===== MODAL LOGIN ===== */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(13, 33, 40, 0.55);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 200;
+        padding: 20px;
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+      .modal {
+        background: var(--sand-light);
+        border-radius: 16px;
+        padding: 36px;
+        width: 100%;
+        max-width: 380px;
+        position: relative;
+        box-shadow: 0 30px 60px rgba(13, 33, 40, 0.4);
+      }
+      .modal-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: none;
+        border: none;
+        font-size: 1.3rem;
+        cursor: pointer;
+        color: #7a8e96;
+      }
+      .modal.modal-wide {
+        max-width: 640px;
+      }
+      .modal h3 {
+        font-family: var(--font-display);
+        color: var(--navy);
+        margin: 0 0 6px;
+        font-size: 1.3rem;
+      }
+      .modal p.sub {
+        color: #5a7480;
+        font-size: 0.86rem;
+        margin: 0 0 22px;
+      }
+      .field {
+        margin-bottom: 14px;
+      }
+      .field label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 6px;
+      }
+      .field input {
+        width: 100%;
+        padding: 11px 13px;
+        border: 1.5px solid var(--line);
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-family: var(--font-body);
+        background: #fff;
+      }
+      .field input:focus {
+        outline: none;
+        border-color: var(--coral);
+      }
+      .modal .btn-primary {
+        width: 100%;
+        box-shadow: none;
+        margin-top: 6px;
+      }
+      .modal-switch {
+        text-align: center;
+        font-size: 0.83rem;
+        color: #5a7480;
+        margin-top: 16px;
+      }
+      .modal-switch button {
+        background: none;
+        border: none;
+        color: var(--coral-deep);
+        font-weight: 700;
+        cursor: pointer;
+        font-size: 0.83rem;
+      }
+
+      /* ===== LAB NAME INPUT (intro) ===== */
+      .lab-name-input {
+        width: 100%;
+        background: rgba(243, 236, 221, 0.07);
+        border: 1.5px dashed rgba(243, 236, 221, 0.3);
+        border-radius: 4px 14px 4px 14px;
+        padding: 12px 14px;
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        color: var(--sand-light);
+        margin-bottom: 4px;
+        text-align: left;
+      }
+      .lab-name-input::placeholder {
+        color: rgba(243, 236, 221, 0.4);
+      }
+      .lab-name-input:focus {
+        outline: none;
+        border-color: var(--signal);
+      }
+
+      /* ===== LOGIN ROLE TABS ===== */
+      .role-tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      .role-tab {
+        flex: 1;
+        padding: 10px;
+        border: 1.5px dashed var(--line);
+        background: #fff;
+        border-radius: 3px 10px 3px 10px;
+        font-weight: 700;
+        font-size: 0.82rem;
+        cursor: pointer;
+        color: #4a5c3f;
+        font-family: var(--font-body);
+      }
+      .role-tab.active {
+        border-color: var(--coral);
+        border-style: solid;
+        background: rgba(201, 74, 34, 0.08);
+        color: var(--coral-deep);
+      }
+
+      /* ===== GURU PILL (navbar) ===== */
+      .guru-pill {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--sand-light);
+        background: rgba(243, 236, 221, 0.08);
+        border: 1px dashed rgba(243, 236, 221, 0.3);
+        padding: 9px 14px;
+        border-radius: 3px 10px 3px 10px;
+      }
+
+      /* ===== DASHBOARD GURU ===== */
+      .guru-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      .guru-filter-pills {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .guru-filter-pill {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 7px 15px;
+        border-radius: 999px;
+        border: 1.5px dashed var(--line);
+        background: transparent;
+        cursor: pointer;
+        color: #4a5c3f;
+      }
+      .guru-filter-pill.active {
+        background: var(--navy);
+        color: var(--signal);
+        border-color: var(--navy);
+        border-style: solid;
+      }
+      .guru-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+      .guru-stat-card {
+        background: var(--sand-light);
+        border: 1px dashed var(--line);
+        border-radius: 3px 14px 3px 14px;
+        padding: 16px;
+        text-align: center;
+      }
+      .guru-stat-card .n {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.7rem;
+        color: var(--coral-deep);
+        display: block;
+      }
+      .guru-stat-card .l {
+        font-family: var(--font-mono);
+        font-size: 0.64rem;
+        color: #4a5c3f;
+        font-weight: 700;
+      }
+      .guru-table-wrap {
+        overflow-x: auto;
+        background: var(--sand-light);
+        border: 1px solid var(--line);
+        border-radius: 4px 18px 4px 18px;
+        padding: 6px;
+      }
+      table.guru-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+        min-width: 720px;
+      }
+      table.guru-table th,
+      table.guru-table td {
+        padding: 12px 14px;
+        border-bottom: 1px dashed var(--line);
+        text-align: left;
+      }
+      table.guru-table th {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: var(--river);
+      }
+      table.guru-table tr:last-child td {
+        border-bottom: none;
+      }
+      table.guru-table tr:hover td {
+        background: rgba(62, 118, 144, 0.05);
+      }
+      .guru-badge-scenario {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 3px 9px 3px 9px;
+        color: #fff;
+        white-space: nowrap;
+      }
+      .badge-banjir {
+        background: var(--river);
+      }
+      .badge-gempa {
+        background: var(--coral-deep);
+      }
+      .guru-danger-flag {
+        color: var(--coral-deep);
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .btn-detail {
+        background: none;
+        border: 1.5px dashed var(--line);
+        border-radius: 3px 10px 3px 10px;
+        padding: 7px 13px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--navy);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .btn-detail:hover {
+        border-color: var(--coral);
+        color: var(--coral-deep);
+      }
+      .guru-empty {
+        text-align: center;
+        padding: 48px 20px;
+        color: #4a5c3f;
+        font-size: 0.9rem;
+        background: var(--sand-light);
+        border: 1.5px dashed var(--line);
+        border-radius: 4px 18px 4px 18px;
+      }
+      .guru-empty .big {
+        font-size: 2.4rem;
+        display: block;
+        margin-bottom: 10px;
+      }
+      .guru-actions-row {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 18px;
+      }
+
+      footer {
+        background: var(--navy-deep);
+        color: rgba(243, 236, 221, 0.55);
+        padding: 30px 0;
+        text-align: center;
+        font-size: 0.8rem;
+        margin-top: 40px;
+      }
+
+      @media (max-width: 880px) {
+        .hero .shell {
+          grid-template-columns: 1fr;
+        }
+        .materi-grid {
+          grid-template-columns: 1fr;
+        }
+        .lab-map-layout {
+          grid-template-columns: 1fr;
+        }
+        .lab-mode-select {
+          grid-template-columns: 1fr;
+        }
+        .lab-sidebar {
+          position: static;
+        }
+        .lab-stage {
+          min-height: 420px;
+        }
+        .stat-numbers {
+          grid-template-columns: 1fr 1fr;
+        }
+        .res-stat-row {
+          grid-template-columns: 1fr 1fr;
+        }
+        .guide-grid {
+          grid-template-columns: 1fr;
+        }
+        .guide-toc {
+          position: static;
+          margin-bottom: 24px;
+        }
+        .materi-banner {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-inner">
+        <div class="brand" onclick="goto('home')">
+          <span class="brand-mark">RK</span>
+          <span>RESQ-KIT<small>SIAP SIAGA · SIAP SELAMAT</small></span>
+        </div>
+        <ul class="nav-menu" id="navMenu">
+          <li>
+            <button data-page="materi" onclick="goto('materi')">
+              <span class="tag">01</span>Materi
+            </button>
+          </li>
+          <li>
+            <button data-page="lab" onclick="goto('lab')">
+              <span class="tag">02</span>Lab Simulasi
+            </button>
+          </li>
+          <li>
+            <button data-page="panduan" onclick="goto('panduan')">
+              <span class="tag">03</span>Panduan Arduino
+            </button>
+          </li>
+          <li id="navGuruItem" style="display: none">
+            <button data-page="guru" onclick="goto('guru')">
+              <span class="tag">04</span>Dashboard Guru
+            </button>
+          </li>
+        </ul>
+        <div class="nav-right" id="navRight">
+          <button class="btn-login" onclick="openModal('login')">Masuk</button>
+          <button class="btn-signup" onclick="openModal('signup')">
+            Daftar
+          </button>
+        </div>
+        <button class="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- HOME -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="shell">
+          <div>
+            <div class="eyebrow">Media Pembelajaran Kesiapsiagaan Bencana</div>
+            <h1>
+              Belajar evakuasi lewat <em>jalur keputusan</em>, bukan hafalan.
+            </h1>
+            <p class="lead">
+              RESQ-KIT memadukan diorama fisik berbasis Arduino dengan aplikasi
+              web interaktif. Setiap pilihan rute yang diambil siswa membentuk
+              ceritanya sendiri — dan menentukan akhir simulasinya sendiri.
+            </p>
+            <div class="hero-ctas">
+              <button class="btn-primary" onclick="goto('lab')">
+                Coba Lab Simulasi
+              </button>
+              <button class="btn-ghost" onclick="goto('materi')">
+                Lihat Materi
+              </button>
+            </div>
+          </div>
+          <div class="hero-diorama">
+            <span class="hero-diorama-tape tape-a"></span>
+            <span class="hero-diorama-tape tape-b"></span>
+            <div class="hero-diorama-head">
+              <span>RUTE UJI · CATATAN LAPANGAN</span>
+              <span class="hero-diorama-code">#RK-06</span>
+            </div>
+            <svg viewBox="0 0 300 220" class="hero-route-sketch">
+              <path
+                d="M30 190 C 60 170, 55 140, 90 128 S 140 108, 150 82 S 190 55, 185 30"
+                fill="none"
+                stroke="rgba(243,236,221,0.28)"
+                stroke-width="10"
+                stroke-linecap="round"
+              />
+              <path
+                d="M30 190 C 60 170, 55 140, 90 128 S 140 108, 150 82 S 190 55, 185 30"
+                fill="none"
+                stroke="var(--signal)"
+                stroke-width="2.5"
+                stroke-dasharray="1 9"
+                stroke-linecap="round"
+              />
+              <path
+                d="M150 82 C 175 92, 210 100, 230 130 S 245 175, 268 188"
+                fill="none"
+                stroke="rgba(201,74,34,0.55)"
+                stroke-width="2"
+                stroke-dasharray="1 7"
+                stroke-linecap="round"
+              />
+              <g
+                font-family="Space Mono, monospace"
+                font-size="9"
+                font-weight="700"
+                fill="#f2ecd4"
+              >
+                <circle
+                  cx="30"
+                  cy="190"
+                  r="12"
+                  fill="var(--navy)"
+                  stroke="#f2ecd4"
+                  stroke-width="2"
+                />
+                <text x="30" y="193" text-anchor="middle">🏫</text>
+                <circle
+                  cx="150"
+                  cy="82"
+                  r="11"
+                  fill="rgba(243,236,221,0.14)"
+                  stroke="#f2ecd4"
+                  stroke-width="1.5"
+                />
+                <text x="150" y="85" text-anchor="middle">🏟️</text>
+                <circle
+                  cx="230"
+                  cy="130"
+                  r="11"
+                  fill="var(--coral)"
+                  stroke="#f2ecd4"
+                  stroke-width="1.5"
+                />
+                <text x="230" y="133" text-anchor="middle">🌊</text>
+                <circle
+                  cx="185"
+                  cy="30"
+                  r="12"
+                  fill="var(--safe)"
+                  stroke="#f2ecd4"
+                  stroke-width="2"
+                />
+                <text x="185" y="33" text-anchor="middle">🏔️</text>
+              </g>
+            </svg>
+            <div class="hero-diorama-legend">
+              <span><i style="background: var(--navy)"></i>Mulai</span>
+              <span><i style="background: var(--signal)"></i>Aman</span>
+              <span><i style="background: var(--coral)"></i>Bahaya</span>
+              <span><i style="background: var(--safe)"></i>Tujuan</span>
+            </div>
+            <div class="hero-stamp">
+              <span>LAPANGAN<br />UJI ✓</span>
+            </div>
+            <div class="diorama-caption">
+              setiap simpul = satu checkpoint pada diorama fisik
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="divider shell" style="max-width: 1180px"></div>
+    </section>
+
+    <!-- MATERI -->
+    <section class="page" id="page-materi">
+      <div class="shell section">
+        <div class="section-head">
+          <div class="eyebrow">Menu 01</div>
+          <h2>Materi Kesiapsiagaan Bencana</h2>
+          <p>
+            Modul belajar singkat yang menjadi bekal sebelum siswa memasuki Lab
+            Simulasi. Disusun bertahap dari pengenalan risiko hingga praktik
+            mengambil keputusan saat evakuasi.
+          </p>
+        </div>
+        <div class="materi-grid">
+          <div class="materi-card">
+            <span class="num">M1</span>
+            <h3>Mengenal Tanda Bahaya</h3>
+            <p>
+              Ciri-ciri awal banjir dan tanda lingkungan yang perlu diwaspadai
+              sebelum air mulai naik.
+            </p>
+            <div class="meta">
+              <span>⏱ 10 menit</span><span>📖 Bacaan</span>
+            </div>
+          </div>
+          <div class="materi-card">
+            <span class="num">M2</span>
+            <h3>Jalur Evakuasi Aman</h3>
+            <p>
+              Cara membaca peta lingkungan dan memilih rute yang menghindari
+              area rawan seperti bantaran sungai.
+            </p>
+            <div class="meta"><span>⏱ 12 menit</span><span>🗺️ Peta</span></div>
+          </div>
+          <div class="materi-card">
+            <span class="num">M3</span>
+            <h3>Barang Penting Saat Evakuasi</h3>
+            <p>
+              Menentukan prioritas barang bawaan tanpa menghambat kecepatan dan
+              keselamatan rombongan.
+            </p>
+            <div class="meta"><span>⏱ 8 menit</span><span>📖 Bacaan</span></div>
+          </div>
+          <div class="materi-card">
+            <span class="num">M4</span>
+            <h3>Membantu yang Rentan</h3>
+            <p>
+              Sikap terhadap lansia, anak kecil, atau warga berkebutuhan khusus
+              selama proses evakuasi.
+            </p>
+            <div class="meta">
+              <span>⏱ 10 menit</span><span>💬 Diskusi</span>
+            </div>
+          </div>
+          <div class="materi-card">
+            <span class="num">M5</span>
+            <h3>Komunikasi Saat Darurat</h3>
+            <p>
+              Apa yang harus dilakukan dan dilaporkan saat pertama kali
+              menyadari potensi bencana.
+            </p>
+            <div class="meta"><span>⏱ 9 menit</span><span>📖 Bacaan</span></div>
+          </div>
+          <div class="materi-card">
+            <span class="num">M6</span>
+            <h3>Refleksi Pasca-Simulasi</h3>
+            <p>
+              Mengulas kembali keputusan yang diambil dalam Lab Simulasi bersama
+              guru dan kelompok.
+            </p>
+            <div class="meta">
+              <span>⏱ 15 menit</span><span>💬 Diskusi</span>
+            </div>
+          </div>
+        </div>
+        <div class="materi-banner">
+          <div>
+            <h3>Sudah selesai membaca materi?</h3>
+            <p>
+              Lanjutkan ke Lab Simulasi untuk mempraktikkan keputusan evakuasi
+              secara langsung di diorama atau peta digital.
+            </p>
+          </div>
+          <button
+            class="btn-primary"
+            onclick="goto('lab')"
+            style="white-space: nowrap"
+          >
+            Masuk Lab Simulasi →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB SIMULASI -->
+    <section class="page" id="page-lab">
+      <div class="shell section">
+        <div class="section-head">
+          <div class="eyebrow">Menu 02</div>
+          <h2>Lab Simulasi RESQ-KIT</h2>
+          <p>
+            Jalankan simulasi evakuasi dengan dua mode:
+            <b>Mode Digital</b> langsung lewat web ini, atau
+            <b>Mode Arduino</b> bila diorama fisik tersambung. Pilih juga
+            skenario bencananya — <b>Banjir</b> atau <b>Gempa Bumi</b> — setiap
+            checkpoint punya skenario dan soal yang berbeda.
+          </p>
+        </div>
+
+        <div class="lab-shell">
+          <!-- SCREEN 1: INTRO -->
+          <div class="lab-screen active" id="labScreenIntro">
+            <div class="lab-intro">
+              <div class="lab-intro-inner">
+                <div class="lab-intro-mark">SOS</div>
+                <h2>RESQ-KIT</h2>
+                <span class="sub-brand">RELAWAN CILIK</span>
+                <p class="desc">
+                  Simulasi Evakuasi Bencana untuk Siswa Sekolah Dasar
+                </p>
+
+                <div class="lab-badges">
+                  <div class="lab-badge">
+                    <span class="ico">📍</span><span class="num">6</span
+                    ><span class="lbl">Checkpoint</span>
+                  </div>
+                  <div class="lab-badge">
+                    <span class="ico">📝</span><span class="num">4</span
+                    ><span class="lbl">Soal Interaktif</span>
+                  </div>
+                  <div class="lab-badge">
+                    <span class="ico">🌗</span><span class="num">2</span
+                    ><span class="lbl">Skenario Bencana</span>
+                  </div>
+                </div>
+
+                <div class="lab-section-label">PILIH SKENARIO BENCANA</div>
+                <div class="lab-mode-select">
+                  <div
+                    class="lab-mode-card selected"
+                    id="scenarioCardBanjir"
+                    onclick="setScenario('banjir')"
+                  >
+                    <span class="m-ico">🌊</span>
+                    <span class="m-title">Banjir</span>
+                    <span class="m-desc"
+                      >Evakuasi saat sungai meluap dan air mulai naik.</span
+                    >
+                  </div>
+                  <div
+                    class="lab-mode-card"
+                    id="scenarioCardGempa"
+                    onclick="setScenario('gempa')"
+                  >
+                    <span class="m-ico">🌋</span>
+                    <span class="m-title">Gempa Bumi</span>
+                    <span class="m-desc"
+                      >Evakuasi saat bumi berguncang dan bangunan retak.</span
+                    >
+                  </div>
+                </div>
+
+                <div class="lab-section-label">PILIH MODE SIMULASI</div>
+                <div class="lab-mode-select last">
+                  <div
+                    class="lab-mode-card selected"
+                    id="modeCardDigital"
+                    onclick="setMode('web')"
+                  >
+                    <span class="m-ico">🖱️</span>
+                    <span class="m-title">Mode Digital</span>
+                    <span class="m-desc"
+                      >Klik peta di layar untuk berpindah checkpoint.</span
+                    >
+                  </div>
+                  <div
+                    class="lab-mode-card"
+                    id="modeCardArduino"
+                    onclick="setMode('tangible')"
+                  >
+                    <span class="m-ico">🔌</span>
+                    <span class="m-title">Mode Arduino</span>
+                    <span class="m-desc"
+                      >Tekan tombol diorama fisik untuk berpindah
+                      checkpoint.</span
+                    >
+                  </div>
+                </div>
+
+                <div class="lab-section-label">
+                  NAMA KAMU (untuk laporan guru)
+                </div>
+                <input
+                  type="text"
+                  id="studentNameInput"
+                  class="lab-name-input"
+                  placeholder="Tulis namamu di sini..."
+                  maxlength="40"
+                />
+
+                <div class="lab-cta-row">
+                  <button class="btn-mission" onclick="startMission()">
+                    Mulai Misi! 🚀
+                  </button>
+                  <button class="btn-diagram" onclick="openDiagram()">
+                    📊 Lihat Diagram Alur Sistem
+                  </button>
+                </div>
+                <div class="lab-intro-foot" id="labModeFoot">
+                  Didukung oleh Web Serial API untuk mode Arduino
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN 2: MAP -->
+          <div class="lab-screen" id="labScreenMap">
+            <div class="lab-map-layout">
+              <div>
+                <div class="lab-map-topbar">
+                  <div class="brand-mini">
+                    <span class="dot">SOS</span><span>RESQ-KIT</span>
+                    <span class="lab-scenario-pill" id="scenarioPill"
+                      >🌊 BANJIR</span
+                    >
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 10px">
+                    <div class="lab-points">
+                      ⭐ <span id="labPoints">0</span>
+                    </div>
+                    <button class="btn-exit-lab" onclick="exitToIntro()">
+                      ← Keluar
+                    </button>
+                  </div>
+                </div>
+
+                <div class="lab-stage" id="labStage">
+                  <div class="hill h1"></div>
+                  <div class="hill h2"></div>
+                  <div class="hill h3"></div>
+                  <div class="river-bend"></div>
+                  <svg class="lab-map-edges" id="mapEdges"></svg>
+                  <div id="mapNodes"></div>
+                  <div class="map-legend">
+                    <span class="lg"
+                      ><span class="sw" style="background: var(--navy)"></span
+                      >Mulai</span
+                    >
+                    <span class="lg"
+                      ><span class="sw" style="background: var(--safe)"></span
+                      >Terlewati</span
+                    >
+                    <span class="lg"
+                      ><span class="sw" style="background: var(--signal)"></span
+                      >Sekarang</span
+                    >
+                    <span class="lg"
+                      ><span
+                        class="sw"
+                        style="background: var(--coral-deep)"
+                      ></span
+                      >Rawan (boleh dilewati, ada risiko!)</span
+                    >
+                  </div>
+                  <div class="map-tooltip" id="mapTooltip">
+                    📍 Pilih checkpoint berikutnya di peta
+                  </div>
+
+                  <div class="quiz-overlay" id="quizOverlay">
+                    <div class="quiz-card" id="quizCard">
+                      <div class="q-eyebrow" id="quizEyebrow">
+                        SOAL CHECKPOINT
+                      </div>
+                      <div class="quiz-scenario" id="quizScenario"></div>
+                      <div class="quiz-ipa" id="quizIpa"></div>
+                      <div class="q" id="quizQ"></div>
+                      <div id="quizOpts"></div>
+                      <div
+                        class="quiz-feedback"
+                        id="quizFeedback"
+                        style="display: none"
+                      ></div>
+                      <button
+                        class="btn-primary btn-continue"
+                        id="quizContinueBtn"
+                        style="display: none"
+                        onclick="closeQuiz()"
+                      >
+                        Lanjutkan →
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="lab-narrative" id="narrativeBox">
+                  Simulasi dimulai di <b>Sekolah</b>.
+                </div>
+              </div>
+
+              <div class="lab-sidebar">
+                <div class="stat-card">
+                  <h4>Skor &amp; Progres</h4>
+                  <div class="stat-numbers">
+                    <div class="stat-num-card">
+                      <span class="n" id="scoreCognitive">0</span
+                      ><span class="l">Skor Soal</span>
+                    </div>
+                    <div class="stat-num-card">
+                      <span class="n" id="scoreCheckpoint">1</span
+                      ><span class="l">Checkpoint</span>
+                    </div>
+                  </div>
+                  <h4 style="margin-top: 4px">Profil Karakter</h4>
+                  <div class="stat-row">
+                    <span class="lbl">Kepedulian Sosial</span
+                    ><span class="val" id="scoreCareLbl">0/5</span>
+                  </div>
+                  <div class="bar-track">
+                    <div
+                      class="bar-fill"
+                      id="barCare"
+                      style="width: 0%; background: var(--river)"
+                    ></div>
+                  </div>
+                  <div class="stat-row">
+                    <span class="lbl">Kehati-hatian</span
+                    ><span class="val" id="scoreCautionLbl">0/5</span>
+                  </div>
+                  <div class="bar-track">
+                    <div
+                      class="bar-fill"
+                      id="barCaution"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <h4>Jejak Rute</h4>
+                  <div class="route-chips" id="pathLog"></div>
+                </div>
+                <button
+                  class="btn-ghost"
+                  style="width: 100%"
+                  onclick="resetSim()"
+                >
+                  ↺ Ulangi Simulasi
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN 3: RESULT -->
+          <div class="lab-screen" id="labScreenResult">
+            <div class="lab-result">
+              <div class="result-icon win" id="resultIcon">✓</div>
+              <h2 id="resultTitle">Evakuasi Berhasil!</h2>
+              <span class="res-sub" id="resultSub">RELAWAN CILIK BERBAKAT</span>
+
+              <div class="res-stat-row">
+                <div class="res-card">
+                  <span class="n" id="resCognitive">0</span
+                  ><span class="l">Skor Soal</span>
+                </div>
+                <div class="res-card">
+                  <span class="n" id="resCheckpoint">0</span
+                  ><span class="l">Checkpoint</span>
+                </div>
+              </div>
+
+              <div class="res-profile">
+                <h4>🎗️ Profil Karakter</h4>
+                <div class="stat-row">
+                  <span class="lbl">Kepedulian Sosial</span
+                  ><span class="val" id="resCareLbl">0/5</span>
+                </div>
+                <div class="bar-track">
+                  <div
+                    class="bar-fill"
+                    id="resBarCare"
+                    style="width: 0%; background: var(--river)"
+                  ></div>
+                </div>
+                <div class="stat-row">
+                  <span class="lbl">Kehati-hatian</span
+                  ><span class="val" id="resCautionLbl">0/5</span>
+                </div>
+                <div class="bar-track">
+                  <div
+                    class="bar-fill"
+                    id="resBarCaution"
+                    style="width: 0%"
+                  ></div>
+                </div>
+              </div>
+
+              <div class="res-route">
+                <h4>🚩 Rute yang Ditempuh</h4>
+                <div class="route-chips" id="resRoute"></div>
+              </div>
+
+              <div class="res-actions">
+                <button class="btn-primary" onclick="resetSim(true)">
+                  ↺ Ulangi Simulasi
+                </button>
+                <button class="btn-ghost" onclick="exitToIntro()">
+                  🏠 Kembali ke Awal
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAGRAM ALUR MODAL -->
+    <div class="modal-overlay" id="diagramOverlay">
+      <div class="modal modal-wide">
+        <button class="modal-close" onclick="closeDiagram()">✕</button>
+        <h3>Diagram Alur Sistem</h3>
+        <p class="sub">
+          Jalur keputusan checkpoint dalam Lab Simulasi RESQ-KIT. Jalur ke
+          Sungai tidak dikunci — boleh dipilih, tapi memberi peringatan dan
+          mengurangi skor.
+        </p>
+        <svg
+          viewBox="0 0 560 260"
+          style="
+            width: 100%;
+            height: auto;
+            font-family: &quot;Segoe UI&quot;, sans-serif;
+          "
+        >
+          <line
+            x1="60"
+            y1="220"
+            x2="170"
+            y2="160"
+            stroke="#B9C3C2"
+            stroke-width="3"
+          />
+          <line
+            x1="170"
+            y1="160"
+            x2="290"
+            y2="120"
+            stroke="#B9C3C2"
+            stroke-width="3"
+          />
+          <line
+            x1="60"
+            y1="220"
+            x2="290"
+            y2="120"
+            stroke="#B9C3C2"
+            stroke-width="3"
+          />
+          <line
+            x1="290"
+            y1="120"
+            x2="430"
+            y2="190"
+            stroke="#E3502F"
+            stroke-width="3"
+            stroke-dasharray="6 5"
+          />
+          <line
+            x1="430"
+            y1="190"
+            x2="290"
+            y2="120"
+            stroke="#E3502F"
+            stroke-width="2"
+            stroke-dasharray="3 4"
+          />
+          <line
+            x1="290"
+            y1="120"
+            x2="350"
+            y2="55"
+            stroke="#3FAE6B"
+            stroke-width="3"
+          />
+          <line
+            x1="350"
+            y1="55"
+            x2="470"
+            y2="35"
+            stroke="#2E8F55"
+            stroke-width="3"
+          />
+          <g font-size="11" font-weight="700" fill="#15323F">
+            <circle cx="60" cy="220" r="22" fill="#15323F" />
+            <text x="60" y="224" text-anchor="middle" fill="#FFC845">🏫</text>
+            <text x="60" y="250" text-anchor="middle">Sekolah</text>
+            <circle cx="170" cy="160" r="20" fill="#AAB8BC" />
+            <text x="170" y="164" text-anchor="middle">🏠</text>
+            <text x="170" y="188" text-anchor="middle">Rumah Warga</text>
+            <circle cx="290" cy="120" r="20" fill="#AAB8BC" />
+            <text x="290" y="124" text-anchor="middle">🏟️</text>
+            <text x="290" y="148" text-anchor="middle">Lapangan Desa</text>
+            <circle cx="430" cy="190" r="20" fill="#E3502F" />
+            <text x="430" y="194" text-anchor="middle">🌊</text>
+            <text x="430" y="218" text-anchor="middle" fill="#E3502F">
+              Pinggir Sungai (rawan, −poin)
+            </text>
+            <circle cx="350" cy="55" r="20" fill="#3FAE6B" />
+            <text x="350" y="59" text-anchor="middle">⛰️</text>
+            <text x="350" y="34" text-anchor="middle">Bukit Selamat</text>
+            <circle cx="470" cy="35" r="20" fill="#2E8F55" />
+            <text x="470" y="39" text-anchor="middle">🏔️</text>
+            <text x="495" y="22" text-anchor="start">Puncak Aman</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- PANDUAN ARDUINO -->
+    <section class="page" id="page-panduan">
+      <div class="shell section">
+        <div class="section-head">
+          <div class="eyebrow">Menu 03</div>
+          <h2>Panduan Penggunaan Mode Arduino</h2>
+          <p>
+            Cara menjalankan simulasi RESQ-KIT memakai diorama fisik: menyalakan
+            alat, menyambungkan ke web-app, dan menekan tombol checkpoint
+            langsung di diorama.
+          </p>
+        </div>
+        <div class="guide-grid">
+          <div class="guide-toc">
+            <ul>
+              <li><a href="#g1">1. Yang perlu disiapkan</a></li>
+              <li><a href="#g2">2. Menyalakan diorama RESQ-KIT</a></li>
+              <li><a href="#g3">3. Menghubungkan diorama ke web-app</a></li>
+              <li>
+                <a href="#g4">4. Memilih skenario, mode &amp; memulai misi</a>
+              </li>
+              <li>
+                <a href="#g5">5. Menjalankan simulasi dengan tombol diorama</a>
+              </li>
+              <li><a href="#g6">6. Mengatasi masalah umum</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="step-card" id="g1">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <h3>Yang perlu disiapkan</h3>
+                <p>
+                  Pastikan hal-hal berikut sudah tersedia sebelum memulai sesi
+                  simulasi dengan diorama fisik:
+                </p>
+                <ul>
+                  <li>
+                    Diorama RESQ-KIT (sudah terpasang tombol di tiap zona:
+                    Sekolah, Rumah, Lapangan, Sungai, Bukit, Gunung)
+                  </li>
+                  <li>Kabel USB untuk menyambungkan diorama ke laptop</li>
+                  <li>
+                    Laptop dengan browser Chrome atau Edge versi terbaru
+                    (mendukung Web Serial API)
+                  </li>
+                  <li>Halaman web RESQ-KIT sudah terbuka di browser</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-card" id="g2">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <h3>Menyalakan diorama RESQ-KIT</h3>
+                <p>
+                  Colokkan kabel USB dari diorama ke laptop. Lampu indikator
+                  pada board Arduino akan menyala, menandakan diorama sudah
+                  aktif dan siap mengirim sinyal tombol.
+                </p>
+                <div class="wiring-note">
+                  <b>Catatan:</b> tutup dulu Arduino IDE atau program Serial
+                  Monitor lain di laptop, karena port USB hanya bisa dipakai
+                  satu aplikasi dalam satu waktu.
+                </div>
+              </div>
+            </div>
+
+            <div class="step-card" id="g3">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <h3>Menghubungkan diorama ke web-app</h3>
+                <p>
+                  Buka halaman <b>Lab Simulasi</b> dari menu navbar. Saat
+                  memilih <b>Mode Arduino</b> di layar awal, browser akan
+                  menampilkan jendela pemilihan port serial.
+                </p>
+                <ul>
+                  <li>
+                    Pilih port yang sesuai dengan nama Arduino/ESP32 pada daftar
+                    yang muncul
+                  </li>
+                  <li>
+                    Klik <b>Hubungkan</b> agar browser dan diorama mulai
+                    berkomunikasi
+                  </li>
+                  <li>
+                    Jika jendela pemilihan port tidak muncul, periksa kembali
+                    kabel USB atau muat ulang halaman
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-card" id="g4">
+              <div class="step-num">4</div>
+              <div class="step-body">
+                <h3>Memilih skenario, mode &amp; memulai misi</h3>
+                <p>
+                  Di layar awal Lab Simulasi, pilih dulu skenario bencananya —
+                  <b>Banjir</b> atau <b>Gempa Bumi</b> — lalu klik kartu
+                  <b>Mode Arduino</b> agar tersorot, dan tekan tombol
+                  <b>Mulai Misi!</b>. Peta checkpoint akan tampil di layar,
+                  persis seperti Mode Digital — bedanya, perpindahan checkpoint
+                  nanti dikendalikan dari tombol fisik di diorama, bukan klik di
+                  layar.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-card" id="g5">
+              <div class="step-num">5</div>
+              <div class="step-body">
+                <h3>Menjalankan simulasi dengan tombol diorama</h3>
+                <p>Setelah misi dimulai, ikuti alur berikut bersama siswa:</p>
+                <ul>
+                  <li>
+                    Tekan tombol pada zona yang sedang tersedia di diorama (zona
+                    yang bisa dituju ditandai jalur menyala kuning di peta
+                    layar)
+                  </li>
+                  <li>
+                    Layar akan otomatis berpindah ke checkpoint tersebut beserta
+                    narasinya — tidak perlu mengklik apa pun di web
+                  </li>
+                  <li>
+                    Jika checkpoint memiliki soal, jendela soal akan muncul di
+                    layar; siswa menjawab langsung lewat layar, lalu tekan
+                    <b>Lanjutkan</b>
+                  </li>
+                  <li>
+                    Zona <b>Sungai</b> tetap bisa ditekan kapan saja — tidak
+                    dikunci — tapi begitu masuk, layar akan menampilkan
+                    peringatan bahaya dan mengurangi skor secara otomatis
+                    sebelum soal muncul
+                  </li>
+                  <li>
+                    Tekan tombol zona berikutnya di diorama untuk melanjutkan,
+                    sampai rombongan tiba di titik aman
+                  </li>
+                  <li>
+                    Skor, profil karakter, dan jejak rute di sidebar akan
+                    ter-update otomatis mengikuti tombol yang ditekan
+                  </li>
+                </ul>
+                <div class="wiring-note">
+                  <b>Tips:</b> tekan tombol satu kali saja dan tunggu layar
+                  berpindah sebelum menekan tombol berikutnya, agar checkpoint
+                  tidak terlewat.
+                </div>
+              </div>
+            </div>
+
+            <div class="step-card" id="g6">
+              <div class="step-num">6</div>
+              <div class="step-body">
+                <h3>Mengatasi masalah umum</h3>
+                <ul>
+                  <li>
+                    <b>Tombol ditekan tapi layar tidak berpindah:</b> pastikan
+                    diorama masih terhubung (lihat indikator koneksi di layar);
+                    jika terputus, sambungkan ulang lewat Mode Arduino.
+                  </li>
+                  <li>
+                    <b>Port tidak muncul di browser:</b> cabut-pasang ulang
+                    kabel USB, lalu muat ulang halaman web.
+                  </li>
+                  <li>
+                    <b
+                      >Checkpoint berpindah dua kali saat tombol ditekan
+                      sekali:</b
+                    >
+                    tunggu sejenak antar tekan tombol; ini biasanya efek
+                    pantulan tombol pada diorama.
+                  </li>
+                  <li>
+                    <b>Mau mengulang dari awal:</b> klik
+                    <b>↺ Ulangi Simulasi</b> di sidebar, lalu mulai lagi dengan
+                    menekan tombol zona Sekolah di diorama.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD GURU -->
+    <section class="page" id="page-guru">
+      <div class="shell section">
+        <div class="section-head">
+          <div class="eyebrow">Menu 04 · Khusus Guru</div>
+          <h2>Dashboard Guru</h2>
+          <p>
+            Rekap hasil Lab Simulasi siswa di perangkat ini: skor, checkpoint
+            yang tercapai, profil karakter, dan siapa saja yang sempat memilih
+            jalur rawan (Pinggir Sungai) selama simulasi.
+          </p>
+        </div>
+
+        <div class="guru-stats">
+          <div class="guru-stat-card">
+            <span class="n" id="guruStatTotal">0</span
+            ><span class="l">Siswa Tercatat</span>
+          </div>
+          <div class="guru-stat-card">
+            <span class="n" id="guruStatAvg">0</span
+            ><span class="l">Rata-rata Skor</span>
+          </div>
+          <div class="guru-stat-card">
+            <span class="n" id="guruStatSungai">0/0</span
+            ><span class="l">Sempat ke Area Rawan</span>
+          </div>
+          <div class="guru-stat-card">
+            <span class="n" id="guruStatScenario">0 · 0</span
+            ><span class="l">🌊 Banjir · 🌋 Gempa</span>
+          </div>
+        </div>
+
+        <div class="guru-toolbar">
+          <div class="guru-filter-pills">
+            <button
+              class="guru-filter-pill active"
+              data-f="all"
+              onclick="setGuruFilter('all')"
+            >
+              Semua Skenario
+            </button>
+            <button
+              class="guru-filter-pill"
+              data-f="banjir"
+              onclick="setGuruFilter('banjir')"
+            >
+              🌊 Banjir
+            </button>
+            <button
+              class="guru-filter-pill"
+              data-f="gempa"
+              onclick="setGuruFilter('gempa')"
+            >
+              🌋 Gempa
+            </button>
+          </div>
+          <button class="btn-ghost" onclick="resetGuruData()">
+            🗑️ Reset Data Dashboard
+          </button>
+        </div>
+
+        <div class="guru-empty" id="guruEmpty" style="display: none">
+          <span class="big">📭</span>
+          Belum ada siswa yang menyelesaikan Lab Simulasi di perangkat ini untuk
+          skenario ini.<br />
+          Data akan muncul otomatis setelah siswa mengisi nama dan menyelesaikan
+          simulasi (Mode Digital atau Arduino).
+        </div>
+
+        <div class="guru-table-wrap" id="guruTableWrap">
+          <table class="guru-table">
+            <thead>
+              <tr>
+                <th>Nama Siswa</th>
+                <th>Skenario</th>
+                <th>Mode</th>
+                <th>Skor</th>
+                <th>Checkpoint</th>
+                <th>Area Rawan</th>
+                <th>Predikat</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="guruTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAIL SISWA MODAL -->
+    <div class="modal-overlay" id="studentDetailOverlay">
+      <div class="modal modal-wide">
+        <button class="modal-close" onclick="closeStudentDetail()">✕</button>
+        <h3 id="sdName">Nama Siswa</h3>
+        <p class="sub" id="sdMeta">Banjir · Mode Digital · 2 Juli 2026</p>
+
+        <div class="res-stat-row">
+          <div class="res-card">
+            <span class="n" id="sdPoints">0</span><span class="l">Skor</span>
+          </div>
+          <div class="res-card">
+            <span class="n" id="sdCheckpoint">0</span
+            ><span class="l">Checkpoint</span>
+          </div>
+        </div>
+
+        <div class="res-profile">
+          <h4>🎗️ Profil Karakter</h4>
+          <div class="stat-row">
+            <span class="lbl">Kepedulian Sosial</span
+            ><span class="val" id="sdCareLbl">0/5</span>
+          </div>
+          <div class="bar-track">
+            <div
+              class="bar-fill"
+              id="sdBarCare"
+              style="width: 0%; background: var(--river)"
+            ></div>
+          </div>
+          <div class="stat-row">
+            <span class="lbl">Kehati-hatian</span
+            ><span class="val" id="sdCautionLbl">0/5</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" id="sdBarCaution" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="res-route">
+          <h4>🚩 Rute yang Ditempuh</h4>
+          <div class="route-chips" id="sdRoute"></div>
+        </div>
+
+        <div class="wiring-note" id="sdDangerNote" style="display: none">
+          <b>⚠️ Perhatian:</b> siswa ini sempat memilih jalur rawan (Pinggir
+          Sungai) selama simulasi. Bisa jadi bahan diskusi bersama saat refleksi
+          pasca-simulasi.
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      RESQ-KIT — Media Pembelajaran Kesiapsiagaan Bencana untuk Sekolah Dasar
+    </footer>
+
+    <!-- LOGIN/SIGNUP MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div id="loginView">
+          <h3>Masuk ke RESQ-KIT</h3>
+          <p class="sub">Akses materi, simulasi, dan progres belajarmu.</p>
+          <div class="role-tabs">
+            <button
+              type="button"
+              class="role-tab active"
+              id="roleTabSiswa"
+              onclick="setLoginRole('siswa')"
+            >
+              🎒 Siswa
+            </button>
+            <button
+              type="button"
+              class="role-tab"
+              id="roleTabGuru"
+              onclick="setLoginRole('guru')"
+            >
+              🧑‍🏫 Guru
+            </button>
+          </div>
+          <div class="field">
+            <label>Email</label
+            ><input type="email" placeholder="nama@sekolah.id" />
+          </div>
+          <div class="field">
+            <label>Kata Sandi</label
+            ><input type="password" placeholder="••••••••" />
+          </div>
+          <button class="btn-primary" onclick="doLogin()">Masuk</button>
+          <div class="modal-switch">
+            Belum punya akun?
+            <button onclick="switchModal('signup')">Daftar di sini</button>
+          </div>
+        </div>
+        <div id="signupView" style="display: none">
+          <h3>Daftar Akun Baru</h3>
+          <p class="sub">Untuk guru dan siswa sekolah dasar.</p>
+          <div class="field">
+            <label>Nama Lengkap</label
+            ><input type="text" placeholder="Nama kamu" />
+          </div>
+          <div class="field">
+            <label>Email</label
+            ><input type="email" placeholder="nama@sekolah.id" />
+          </div>
+          <div class="field">
+            <label>Kata Sandi</label
+            ><input type="password" placeholder="••••••••" />
+          </div>
+          <button class="btn-primary" onclick="closeModal()">Daftar</button>
+          <div class="modal-switch">
+            Sudah punya akun?
+            <button onclick="switchModal('login')">Masuk di sini</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* ---------- NAV ---------- */
+      function goto(page) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.remove("active"));
+        document.getElementById("page-" + page).classList.add("active");
+        document
+          .querySelectorAll(".nav-menu button")
+          .forEach((b) => b.classList.remove("active"));
+        const btn = document.querySelector(
+          '.nav-menu button[data-page="' + page + '"]',
+        );
+        if (btn) btn.classList.add("active");
+        document.getElementById("navMenu").classList.remove("open");
+        document.getElementById("navRight").classList.remove("open");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (page === "guru") renderGuruDashboard();
+      }
+      function toggleMobileNav() {
+        document.getElementById("navMenu").classList.toggle("open");
+        document.getElementById("navRight").classList.toggle("open");
+      }
+
+      /* ---------- MODAL ---------- */
+      function openModal(view) {
+        document.getElementById("modalOverlay").classList.add("open");
+        switchModal(view);
+      }
+      function closeModal() {
+        document.getElementById("modalOverlay").classList.remove("open");
+      }
+      function switchModal(view) {
+        document.getElementById("loginView").style.display =
+          view === "login" ? "block" : "none";
+        document.getElementById("signupView").style.display =
+          view === "signup" ? "block" : "none";
+      }
+      document.getElementById("modalOverlay").addEventListener("click", (e) => {
+        if (e.target.id === "modalOverlay") closeModal();
+      });
+
+      /* ---------- LOGIN ROLE (Siswa / Guru) ---------- */
+      let loginRole = "siswa";
+      let isGuru = false;
+
+      function setLoginRole(r) {
+        loginRole = r;
+        document
+          .getElementById("roleTabSiswa")
+          .classList.toggle("active", r === "siswa");
+        document
+          .getElementById("roleTabGuru")
+          .classList.toggle("active", r === "guru");
+      }
+
+      function doLogin() {
+        if (loginRole === "guru") {
+          isGuru = true;
+          closeModal();
+          updateAuthUI();
+          goto("guru");
+        } else {
+          closeModal();
+        }
+      }
+
+      function logoutGuru() {
+        isGuru = false;
+        updateAuthUI();
+        goto("home");
+      }
+
+      function updateAuthUI() {
+        const navRight = document.getElementById("navRight");
+        if (isGuru) {
+          navRight.innerHTML =
+            '<span class="guru-pill">🧑‍🏫 Mode Guru</span>' +
+            '<button class="btn-login" onclick="logoutGuru()">Keluar</button>';
+        } else {
+          navRight.innerHTML =
+            '<button class="btn-login" onclick="openModal(\'login\')">Masuk</button>' +
+            '<button class="btn-signup" onclick="openModal(\'signup\')">Daftar</button>';
+        }
+        document.getElementById("navGuruItem").style.display = isGuru
+          ? ""
+          : "none";
+      }
+
+      /* ==================================================================
+         LAB SIMULASI v3 — dua skenario (banjir & gempa), soal bergaya
+         skor-berjenjang (25/20/15/10), dan checkpoint Sungai yang boleh
+         dikunjungi (tidak dikunci) tapi memberi peringatan + pengurangan
+         skor otomatis.
+      ================================================================== */
+
+      // Struktur peta bersama untuk kedua skenario (posisi & jalur tetap sama)
+      const MAP_NODES = {
+        sekolah: {
+          label: "Sekolah",
+          icon: "🏫",
+          type: "start",
+          pos: { x: 14, y: 82 },
+          next: ["rumah", "lapangan", "sungai"],
+        },
+        rumah: {
+          label: "Rumah Warga",
+          icon: "🏠",
+          type: "safe",
+          pos: { x: 60, y: 62 },
+          next: ["lapangan", "sungai"],
+        },
+        lapangan: {
+          label: "Lapangan Desa",
+          icon: "🏟️",
+          type: "safe",
+          pos: { x: 36, y: 46 },
+          next: ["sungai", "bukit"],
+        },
+        sungai: {
+          label: "Pinggir Sungai",
+          icon: "🌊",
+          type: "danger",
+          pos: { x: 80, y: 74 },
+          next: ["lapangan", "bukit"],
+        },
+        bukit: {
+          label: "Bukit Selamat",
+          icon: "⛰️",
+          type: "safe",
+          pos: { x: 26, y: 22 },
+          next: ["puncak"],
+        },
+        puncak: {
+          label: "Puncak Aman",
+          icon: "🏔️",
+          type: "end",
+          pos: { x: 14, y: 8 },
+          next: [],
+        },
+      };
+      // catatan: Sungai (danger) sengaja TIDAK dikunci di satu jalur saja —
+      // bisa dipilih langsung dari Sekolah, Rumah, atau Lapangan, supaya
+      // anak benar-benar bebas memilih jalur berisiko kapan pun mereka mau.
+      const edges = [
+        ["sekolah", "rumah"],
+        ["sekolah", "lapangan"],
+        ["sekolah", "sungai"],
+        ["rumah", "lapangan"],
+        ["rumah", "sungai"],
+        ["lapangan", "sungai"],
+        ["lapangan", "bukit"],
+        ["sungai", "bukit"],
+        ["bukit", "puncak"],
+      ];
+      const SUNGAI_PENALTY = 15;
+
+      // Konten & soal per skenario. Setiap checkpoint (kecuali sekolah & puncak)
+      // punya satu soal bergaya poin berjenjang (25 terbaik – 10 boleh).
+      const SCENARIO_CONTENT = {
+        banjir: {
+          label: "Banjir",
+          icon: "🌊",
+          sekolah: {
+            narasi:
+              "Hujan deras sudah turun sejak dini hari tanpa henti. Tiba-tiba sirene sekolah berbunyi — sungai di belakang sekolah meluap dan air keruh mulai masuk ke halaman! Kamu harus memimpin teman-temanmu menuju tempat yang aman. Pilih checkpoint berikutnya di peta.",
+          },
+          rumah: {
+            narasi:
+              "Kalian singgah di rumah warga untuk mengajak mengungsi bersama.",
+            quiz: {
+              scenario:
+                "Kalian singgah di rumah Pak Budi untuk mengajaknya ikut mengungsi. Air sudah setinggi mata kaki di halaman rumahnya. Pak Budi terlihat ragu — dia khawatir rumahnya ditinggal begitu saja.",
+              ipa: "Air banjir mengalir dari tempat tinggi ke tempat rendah mengikuti gravitasi. Rumah yang dekat sungai akan lebih cepat dan lebih tinggi terendam dibanding rumah yang jauh dari sungai.",
+              q: "Apa yang paling tepat dilakukan saat mengajak Pak Budi mengungsi?",
+              opts: [
+                {
+                  l: "A",
+                  s: 25,
+                  t: "Ajak Pak Budi segera mengungsi bersama, jelaskan bahwa keselamatan jiwa lebih penting dari harta benda, dan bantu membawa barang penting secukupnya.",
+                },
+                {
+                  l: "B",
+                  s: 20,
+                  t: "Beri tahu bahaya banjir yang akan datang dan minta Pak Budi segera menyusul ke titik kumpul setelah mengunci rumah.",
+                },
+                {
+                  l: "C",
+                  s: 15,
+                  t: "Tunggu Pak Budi selesai mengemasi barang-barangnya dulu, baru berangkat bersama-sama.",
+                },
+                {
+                  l: "D",
+                  s: 10,
+                  t: "Biarkan Pak Budi memutuskan sendiri, kalian lanjutkan perjalanan mengungsi tanpa dia.",
+                },
+              ],
+              fb: {
+                25: "⭐ TERBAIK! Mengutamakan keselamatan jiwa dan membantu langsung membuat Pak Budi lebih cepat yakin untuk ikut mengungsi.",
+                20: "✅ BAIK! Memberi peringatan dan titik kumpul yang jelas sudah tepat, tapi lebih aman jika kalian menunggu dan mendampinginya.",
+                15: "👍 CUKUP BENAR! Menunggu menunjukkan kepedulian, tapi mengemas barang saat air terus naik membuang waktu yang berharga.",
+                10: "💡 Meninggalkan Pak Budi sendirian berisiko — dia mungkin butuh bantuan fisik atau semangat untuk segera mengungsi.",
+              },
+            },
+          },
+          lapangan: {
+            narasi:
+              "Rombongan berkumpul di lapangan desa untuk menentukan jalur berikutnya.",
+            quiz: {
+              scenario:
+                "Dari lapangan ada dua jalur: memotong lewat pinggir sungai yang lebih pendek tapi airnya sudah mulai deras, atau memutar lewat bukit yang lebih jauh namun jauh dari sungai. Ada juga warga lansia yang jalannya pelan.",
+              ipa: "Jalur evakuasi yang aman selalu memilih menjauhi sumber bahaya (sungai) meski jaraknya lebih jauh, bukan jalur tercepat yang melewati area berisiko.",
+              q: "Bagaimana sebaiknya rombongan menentukan jalur sekaligus menjaga warga lansia?",
+              opts: [
+                {
+                  l: "A",
+                  s: 25,
+                  t: "Pilih jalur memutar lewat bukit meski lebih jauh, dan berjalan bersama dalam kecepatan warga lansia agar semua tiba dengan selamat.",
+                },
+                {
+                  l: "B",
+                  s: 20,
+                  t: "Pilih jalur lewat bukit, minta beberapa orang muda membantu memapah warga lansia agar rombongan tetap bergerak cukup cepat.",
+                },
+                {
+                  l: "C",
+                  s: 15,
+                  t: "Pilih jalur lewat pinggir sungai karena lebih cepat, tapi berjalan sangat hati-hati sambil berpegangan satu sama lain.",
+                },
+                {
+                  l: "D",
+                  s: 10,
+                  t: "Pisahkan rombongan: yang muda lewat jalur sungai agar cepat sampai, yang lansia menyusul lewat jalur bukit.",
+                },
+              ],
+              fb: {
+                25: "⭐ TERBAIK! Menjauhi sungai adalah prioritas keselamatan, dan berjalan bersama lansia memastikan tidak ada yang tertinggal.",
+                20: "✅ BAIK! Jalur aman tetap dipilih, dan membantu memapah lansia menjaga kecepatan rombongan tanpa meninggalkan siapa pun.",
+                15: "👍 CUKUP BENAR! Kehati-hatian itu penting, tapi jalur pinggir sungai tetap berbahaya — arus deras bisa datang tiba-tiba.",
+                10: "💡 Memisahkan rombongan berisiko — kelompok pinggir sungai menghadapi bahaya banjir, kelompok lansia kehilangan bantuan yang lebih muda.",
+              },
+            },
+          },
+          sungai: {
+            warning:
+              "Jalur ini ternyata sudah tergenang air keruh dengan arus yang mulai deras. Ini BUKAN jalur yang disarankan untuk evakuasi banjir!",
+            revisit:
+              "Kamu kembali ke pinggir sungai. Ini tetap area berbahaya — sebaiknya segera kembali ke lapangan dan pilih jalur lewat bukit.",
+            quiz: {
+              scenario:
+                "Kalian nekat lewat pinggir sungai. Airnya sudah selutut dan terus naik, arusnya mulai terasa menarik kaki. Dari kejauhan terdengar suara gemuruh air yang makin kencang.",
+              ipa: "Arus air setinggi 15 cm saja sudah bisa menjatuhkan orang dewasa, apalagi anak-anak. Air banjir yang keruh juga menyembunyikan lubang, kabel listrik, dan benda tajam di bawahnya.",
+              q: "Menyadari jalur ini berbahaya, apa keputusan terbaik sekarang?",
+              opts: [
+                {
+                  l: "A",
+                  s: 25,
+                  t: "Segera berbalik arah menuju lapangan, bergandengan tangan agar tidak ada yang terseret arus, lalu ambil jalur memutar lewat bukit.",
+                },
+                {
+                  l: "B",
+                  s: 20,
+                  t: "Berhenti sejenak, cari jalan sedikit lebih tinggi di pinggir jalur ini untuk menghindari arus utama, baru lanjut dengan sangat hati-hati.",
+                },
+                {
+                  l: "C",
+                  s: 15,
+                  t: "Lanjutkan saja karena sudah terlanjur setengah jalan, sambil berpegangan pada apa saja yang bisa dipegang.",
+                },
+                {
+                  l: "D",
+                  s: 10,
+                  t: "Berhenti dan menunggu di tempat sampai air surut, karena bergerak di air deras juga berisiko.",
+                },
+              ],
+              fb: {
+                25: "⭐ TERBAIK! Berbalik arah adalah keputusan paling aman. Menjauhi sumber bahaya selalu lebih baik daripada memaksakan diri.",
+                20: "✅ BAIK! Mencari jalan yang lebih tinggi mengurangi risiko, tapi tetap lebih aman jika langsung kembali ke jalur yang direkomendasikan.",
+                15: "👍 Melanjutkan perjalanan di air deras sangat berisiko — arus bisa membuat siapa pun terseret dalam hitungan detik.",
+                10: "💡 Menunggu di tempat berisiko jika air terus naik. Lebih baik segera bergerak menjauh ke tempat yang benar-benar lebih tinggi.",
+              },
+            },
+          },
+          bukit: {
+            narasi:
+              "Rombongan tiba di Bukit Selamat, hampir mencapai tempat teraman.",
+            quiz: {
+              scenario:
+                "Rombongan tiba di Bukit Selamat. Sebelum naik lebih tinggi ke Puncak Aman, seseorang mengusulkan agar semua anggota dihitung dan dicatat oleh petugas posko yang kebetulan ada di sana.",
+              ipa: "Mendata jumlah pengungsi membantu tim penyelamat mengetahui siapa saja yang sudah aman dan siapa yang masih perlu dicari, terutama saat bencana besar.",
+              q: "Sebelum naik ke Puncak Aman, apa yang paling penting dilakukan rombongan?",
+              opts: [
+                {
+                  l: "A",
+                  s: 25,
+                  t: "Pastikan semua anggota lengkap, catatkan nama-nama ke petugas posko, baru naik bersama-sama ke Puncak Aman.",
+                },
+                {
+                  l: "B",
+                  s: 20,
+                  t: "Hitung jumlah anggota secara internal dulu, langsung naik jika semua sudah lengkap tanpa perlu lapor ke posko.",
+                },
+                {
+                  l: "C",
+                  s: 15,
+                  t: "Langsung naik ke Puncak Aman karena tempatnya sudah pasti aman, urusan pendataan bisa menyusul nanti.",
+                },
+                {
+                  l: "D",
+                  s: 10,
+                  t: "Biarkan setiap orang naik sendiri-sendiri sesuai kecepatan masing-masing agar lebih cepat sampai.",
+                },
+              ],
+              fb: {
+                25: "⭐ TERBAIK! Melapor ke posko memastikan ada catatan resmi — sangat membantu proses pencarian jika ada yang hilang atau tertinggal.",
+                20: "✅ BAIK! Menghitung anggota sendiri sudah bagus, tapi melapor ke posko membuat informasi tersimpan resmi untuk tim penyelamat lain.",
+                15: "👍 CUKUP BENAR! Bukit memang lebih aman dari banjir, tapi pendataan tetap penting dilakukan sesegera mungkin, bukan ditunda.",
+                10: "💡 Berjalan sendiri-sendiri berisiko ada yang tersesat atau tertinggal tanpa diketahui rombongan.",
+              },
+            },
+          },
+          puncak: {
+            narasi:
+              "Rombongan berhasil sampai di Puncak Aman dengan selamat! Semua anggota lengkap dan tercatat di posko. Evakuasi banjir selesai dengan baik.",
+          },
+        },
+        gempa: {
+          label: "Gempa Bumi",
+          icon: "🌋",
+          sekolah: {
+            narasi:
+              "Bumi tiba-tiba berguncang keras selama sekitar 30 detik! Plafon kelas retak, kaca jendela pecah. Satu teman terluka ringan di kepala. Setelah guncangan berhenti, kalian harus segera memimpin evakuasi keluar dari gedung. Pilih checkpoint berikutnya di peta.",
+          },
+          rumah: {
+            narasi: "Kalian tiba di kawasan rumah warga yang terdampak gempa.",
+            quiz: {
+              scenario:
+                "Kalian tiba di kawasan rumah warga. Bu Sari terjatuh saat gempa dan tangan kirinya terlihat bengkak dan sangat nyeri, tidak bisa digerakkan. Suaminya sedang bekerja di luar kota.",
+              ipa: "Tangan yang bengkak, nyeri hebat, dan tidak bisa digerakkan adalah tanda kemungkinan tulang patah (fraktur). Bagian yang dicurigai patah tidak boleh diluruskan atau dipijat karena bisa memperparah cedera.",
+              q: "Apa pertolongan pertama yang paling tepat untuk tangan Bu Sari yang dicurigai patah tulang?",
+              opts: [
+                {
+                  l: "A",
+                  s: 25,
+                  t: "Immobilisasi dengan bidai improvisasi (papan/majalah digulung) diikat kain, jangan diluruskan atau dipijat, lalu bantu Bu Sari ke tempat aman untuk bantuan medis.",
+                },
+                {
+                  l: "B",
+                  s: 20,
+                  t: "Topang tangan dengan kain atau selempang agar tidak bergerak, minta Bu Sari tetap tenang, lalu segera cari bantuan medis.",
+                },
+                {
+                  l: "C",
+                  s: 15,
+                  t: "Bantu Bu Sari berjalan pelan-pelan ke titik evakuasi sambil menopang tangannya yang sakit.",
+                },
+                {
+                  l: "D",
+                  s: 10,
+                  t: "Pijat lembut area yang bengkak agar rasa sakitnya berkurang, lalu bantu Bu Sari ke tempat aman.",
+                },
+              ],
+              fb: {
+                25: "⭐ TERBAIK! Bidai mencegah pergerakan yang bisa memperparah cedera tulang, saraf, atau pembuluh darah di sekitarnya.",
+                20: "✅ BAIK! Menopang dan menenangkan sudah tepat, hanya perlu ditambah bidai agar tangan benar-benar tidak bergerak saat dipindahkan.",
+                15: "👍 CUKUP BENAR! Membantu berjalan penting, tapi tanpa imobilisasi dulu, pergerakan bisa membuat cedera makin parah.",
+                10: "💡 JANGAN memijat area yang dicurigai patah tulang — bisa menggeser tulang dan melukai jaringan di sekitarnya.",
+              },
+            },
+          },
+          lapangan: {
+            narasi:
+              "Rombongan berkumpul di lapangan desa untuk menentukan jalur menuju tempat aman.",
+            quiz: {
+              scenario:
+                "Salah satu jalur menuju tempat aman melewati dekat sungai yang airnya terlihat bergelombang aneh sejak gempa terjadi. Jalur lain memutar lewat bukit, sedikit lebih jauh.",
+              ipa: "Gempa bisa membuat air sungai atau danau bergoyang tidak wajar (disebut seiche) dan berpotensi menyebabkan banjir dadakan jika tanggul retak akibat guncangan.",
+              q: "Melihat sungai yang bergelombang aneh pasca gempa, jalur mana yang sebaiknya dipilih rombongan?",
+              opts: [
+                {
+                  l: "A",
+                  s: 25,
+                  t: "Pilih jalur memutar lewat bukit yang menjauhi sungai, karena air yang bergoyang aneh bisa jadi tanda bahaya tanggul retak atau banjir dadakan.",
+                },
+                {
+                  l: "B",
+                  s: 20,
+                  t: "Pilih jalur lewat bukit, sambil tetap memantau kondisi sungai dari kejauhan untuk informasi ke warga lain.",
+                },
+                {
+                  l: "C",
+                  s: 15,
+                  t: "Pilih jalur dekat sungai karena lebih cepat, tapi berjalan lebih cepat agar segera melewatinya.",
+                },
+                {
+                  l: "D",
+                  s: 10,
+                  t: "Berhenti dulu di lapangan untuk mengamati sungai lebih lama sebelum memutuskan jalur mana yang diambil.",
+                },
+              ],
+              fb: {
+                25: "⭐ TERBAIK! Menjauhi sungai yang berperilaku aneh pasca gempa adalah keputusan paling aman — lebih baik jalur sedikit lebih jauh daripada mengambil risiko.",
+                20: "✅ BAIK! Memilih jalur aman sambil tetap memantau menunjukkan kewaspadaan yang baik untuk membantu warga lain juga.",
+                15: "👍 Bergegas melewati area berisiko tetap berbahaya — banjir dadakan atau tanggul jebol bisa terjadi tanpa peringatan.",
+                10: "💡 Berdiam terlalu lama untuk mengamati membuang waktu evakuasi yang berharga, apalagi gempa susulan bisa datang kapan saja.",
+              },
+            },
+          },
+          sungai: {
+            warning:
+              "Kalian mendekati sungai yang sejak gempa airnya naik-turun tidak wajar. Ini BUKAN jalur yang disarankan pasca gempa!",
+            revisit:
+              "Kamu kembali mendekati sungai. Ingat, area ini masih berisiko pasca gempa — sebaiknya segera kembali ke lapangan dan ambil jalur lewat bukit.",
+            quiz: {
+              scenario:
+                "Airnya tiba-tiba naik cukup drastis dan permukaannya bergolak. Terdengar suara gemuruh dari arah hulu sungai — mungkin tanda tanggul yang retak akibat gempa.",
+              ipa: "Fenomena air sungai/danau yang bergoyang aneh pasca gempa disebut seiche, dan bisa memicu banjir dadakan meski cuaca sedang cerah.",
+              q: "Menyaksikan air sungai naik drastis dan bergolak, apa keputusan terbaik sekarang?",
+              opts: [
+                {
+                  l: "A",
+                  s: 25,
+                  t: "Segera menjauh ke lapangan lalu ambil jalur memutar lewat bukit, tanpa menunggu untuk melihat apa yang terjadi lebih lanjut.",
+                },
+                {
+                  l: "B",
+                  s: 20,
+                  t: "Beri tahu rombongan di belakang untuk juga menjauh, lalu bergerak cepat kembali ke lapangan.",
+                },
+                {
+                  l: "C",
+                  s: 15,
+                  t: "Ambil beberapa foto dulu untuk dilaporkan ke posko BPBD, baru menjauh dari sungai.",
+                },
+                {
+                  l: "D",
+                  s: 10,
+                  t: "Tunggu sebentar untuk memastikan apakah air benar-benar akan meluap atau tidak, sebelum memutuskan menjauh.",
+                },
+              ],
+              fb: {
+                25: "⭐ TERBAIK! Segera menjauh tanpa ragu adalah respons paling aman terhadap tanda bahaya banjir dadakan pasca gempa.",
+                20: "✅ BAIK! Memperingatkan rombongan lain juga penting, karena keselamatan bersama sama pentingnya dengan keselamatan diri sendiri.",
+                15: "👍 Melaporkan ke posko itu bermanfaat, tapi menunda kepergian untuk mengambil foto membuang waktu berharga saat bahaya sudah terlihat jelas.",
+                10: "💡 Menunggu untuk memastikan sangat berisiko — banjir dadakan pasca gempa bisa terjadi sangat cepat tanpa peringatan tambahan.",
+              },
+            },
+          },
+          bukit: {
+            narasi: "Rombongan tiba di Bukit Selamat, mendekati Puncak Aman.",
+            quiz: {
+              scenario:
+                "Rombongan tiba di Bukit Selamat. Di sepanjang jalur naik tadi, kalian melihat beberapa rekahan tanah kecil dan batu yang menggelinding dari lereng atas.",
+              ipa: "Rekahan tanah segar dan batu yang menggelinding adalah tanda peringatan dini longsor, terutama setelah gempa yang melemahkan kestabilan tanah di lereng.",
+              q: "Melihat tanda-tanda rekahan tanah di lereng, jalur mana yang sebaiknya dipilih untuk naik ke Puncak Aman?",
+              opts: [
+                {
+                  l: "A",
+                  s: 25,
+                  t: "Pilih jalur yang menjauhi area rekahan dan lereng terjal, meski harus memutar sedikit, agar tetap berada di area yang lebih stabil.",
+                },
+                {
+                  l: "B",
+                  s: 20,
+                  t: "Naik dengan cepat tapi tetap memperhatikan tanda-tanda pergerakan tanah tambahan di sekitar jalur yang dipilih.",
+                },
+                {
+                  l: "C",
+                  s: 15,
+                  t: "Tetap di kaki bukit dan menunggu situasi tenang sebelum melanjutkan naik ke Puncak Aman.",
+                },
+                {
+                  l: "D",
+                  s: 10,
+                  t: "Naik lewat jalur tercepat yang ada tanpa mempedulikan rekahan karena sudah semakin jauh dari sungai yang tadi berbahaya.",
+                },
+              ],
+              fb: {
+                25: "⭐ TERBAIK! Menghindari area rekahan mengurangi risiko tertimpa longsor. Aman dari satu bahaya tidak berarti aman dari bahaya lain.",
+                20: "✅ BAIK! Tetap waspada sambil bergerak adalah sikap yang baik, meski memilih jalur yang benar-benar menjauhi rekahan lebih aman lagi.",
+                15: "👍 Menunggu terlalu lama juga bukan tanpa risiko — gempa susulan bisa membuat rekahan makin melebar kapan saja.",
+                10: "💡 Mengabaikan tanda-tanda longsor karena sudah menjauh dari satu bahaya adalah kesalahan umum — setiap area punya risikonya sendiri.",
+              },
+            },
+          },
+          puncak: {
+            narasi:
+              "Rombongan berhasil sampai di Puncak Aman dengan selamat, jauh dari reruntuhan dan longsor! Evakuasi gempa selesai dengan baik.",
+          },
+        },
+      };
+
+      let scenario = "banjir";
+      let currentCP = "sekolah",
+        path = ["sekolah"],
+        cognitive = 0,
+        care = 0,
+        caution = 0,
+        points = 0,
+        mode = "web";
+
+      function showLabScreen(id) {
+        document
+          .querySelectorAll(".lab-screen")
+          .forEach((s) => s.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+      }
+
+      function setScenario(s) {
+        scenario = s;
+        document
+          .getElementById("scenarioCardBanjir")
+          .classList.toggle("selected", s === "banjir");
+        document
+          .getElementById("scenarioCardGempa")
+          .classList.toggle("selected", s === "gempa");
+      }
+
+      function setMode(m) {
+        mode = m;
+        document
+          .getElementById("modeCardDigital")
+          .classList.toggle("selected", m === "web");
+        document
+          .getElementById("modeCardArduino")
+          .classList.toggle("selected", m === "tangible");
+        document.getElementById("labModeFoot").textContent =
+          m === "tangible"
+            ? "Demo ini mensimulasikan input dari diorama. Pasang ke board sungguhan agar checkpoint berpindah otomatis saat tombol ditekan."
+            : "Didukung oleh Web Serial API untuk mode Arduino";
+      }
+
+      function startMission() {
+        resetSim(false);
+        document.getElementById("scenarioPill").textContent =
+          (SCENARIO_CONTENT[scenario].icon || "") +
+          " " +
+          SCENARIO_CONTENT[scenario].label.toUpperCase();
+        showLabScreen("labScreenMap");
+      }
+      function exitToIntro() {
+        showLabScreen("labScreenIntro");
+      }
+
+      function typeColor(type) {
+        return type === "start"
+          ? "var(--navy)"
+          : type === "danger"
+            ? "var(--coral-deep)"
+            : type === "end"
+              ? "var(--safe-deep)"
+              : "var(--safe)";
+      }
+
+      function renderStage() {
+        const nodesWrap = document.getElementById("mapNodes");
+        const edgesSvg = document.getElementById("mapEdges");
+        nodesWrap.innerHTML = "";
+        edgesSvg.innerHTML = "";
+        const cp = MAP_NODES[currentCP];
+        const reachable = cp.next;
+
+        edges.forEach(([a, b]) => {
+          const pa = MAP_NODES[a].pos,
+            pb = MAP_NODES[b].pos;
+          const aVisited = path.includes(a),
+            bVisited = path.includes(b);
+          const taken =
+            aVisited &&
+            bVisited &&
+            Math.abs(path.indexOf(a) - path.indexOf(b)) === 1;
+          const available =
+            (currentCP === a && reachable.includes(b)) ||
+            (currentCP === b && reachable.includes(a));
+          const line = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "line",
+          );
+          line.setAttribute("x1", pa.x + "%");
+          line.setAttribute("y1", pa.y + "%");
+          line.setAttribute("x2", pb.x + "%");
+          line.setAttribute("y2", pb.y + "%");
+          let stroke = "#C7D2D4",
+            width = "3",
+            dash = "";
+          if (taken) {
+            stroke = "#5A8F70";
+            width = "4";
+          } else if (available) {
+            stroke =
+              MAP_NODES[b].type === "danger" || MAP_NODES[a].type === "danger"
+                ? "#E3502F"
+                : "#FFC845";
+            width = "4";
+            dash = "7 6";
+          }
+          line.setAttribute("stroke", stroke);
+          line.setAttribute("stroke-width", width);
+          if (dash) line.setAttribute("stroke-dasharray", dash);
+          line.setAttribute("stroke-linecap", "round");
+          edgesSvg.appendChild(line);
+        });
+
+        Object.keys(MAP_NODES).forEach((key) => {
+          const d = MAP_NODES[key];
+          const visited = path.includes(key) && key !== currentCP;
+          const isCurrent = key === currentCP;
+          const enabled = reachable.includes(key);
+          const btn = document.createElement("button");
+          let cls = "map-node";
+          if (d.type === "start" && isCurrent) cls += " start";
+          else if (d.type === "danger") cls += " danger";
+          else if (d.type === "end" && isCurrent) cls += " end";
+          if (isCurrent) cls += " current";
+          else if (visited) cls += " visited";
+          else if (!enabled) cls += " locked";
+          btn.className = cls;
+          btn.style.left = d.pos.x + "%";
+          btn.style.top = d.pos.y + "%";
+          btn.disabled = !enabled;
+          btn.innerHTML =
+            '<span class="node-circle">' +
+            d.icon +
+            '</span><span class="node-label">' +
+            d.label +
+            "</span>";
+          btn.onclick = () => attemptMove(key);
+          nodesWrap.appendChild(btn);
+        });
+
+        document.getElementById("mapTooltip").textContent = reachable.length
+          ? "📍 Pilih checkpoint berikutnya di peta"
+          : "⏳ Menunggu keputusan...";
+      }
+
+      function attemptMove(key) {
+        const cp = MAP_NODES[currentCP];
+        if (!cp.next.includes(key)) return;
+        moveTo(key);
+      }
+
+      function moveTo(key) {
+        currentCP = key;
+        path.push(key);
+        const node = MAP_NODES[key];
+        const content = SCENARIO_CONTENT[scenario][key];
+        const box = document.getElementById("narrativeBox");
+        let isFirstSungaiVisit = false;
+
+        if (key === "sungai") {
+          isFirstSungaiVisit = path.filter((p) => p === "sungai").length === 1;
+          if (isFirstSungaiVisit) {
+            points = Math.max(0, points - SUNGAI_PENALTY);
+            caution = Math.max(0, caution - 1);
+            box.innerHTML =
+              "<b>⚠️ " +
+              node.label +
+              ":</b> " +
+              content.warning +
+              "<small>−" +
+              SUNGAI_PENALTY +
+              " poin karena memilih jalur berbahaya!</small>";
+          } else {
+            box.innerHTML = "<b>⚠️ " + node.label + ":</b> " + content.revisit;
+          }
+          box.classList.add("narrative-danger");
+        } else {
+          box.innerHTML = "<b>" + node.label + ":</b> " + content.narasi;
+          box.classList.remove("narrative-danger");
+        }
+
+        document.getElementById("labPoints").textContent = points;
+        renderRouteChips();
+        renderStage();
+        updateSidebar();
+
+        if (key === "sungai" && !isFirstSungaiVisit) return;
+
+        if (content.quiz) {
+          openQuiz(content.quiz, key);
+        } else if (node.type === "end") {
+          setTimeout(() => showResult(), 450);
+        }
+      }
+
+      function openQuiz(quiz, key) {
+        const overlay = document.getElementById("quizOverlay");
+        const card = document.getElementById("quizCard");
+        overlay.classList.add("open");
+        card.classList.toggle("is-danger", key === "sungai");
+        document.getElementById("quizEyebrow").textContent =
+          key === "sungai" ? "⚠️ SOAL BAHAYA" : "SOAL CHECKPOINT";
+        document.getElementById("quizScenario").textContent =
+          quiz.scenario || "";
+        document.getElementById("quizIpa").textContent = quiz.ipa || "";
+        document.getElementById("quizQ").textContent = quiz.q;
+        document.getElementById("quizFeedback").style.display = "none";
+        document.getElementById("quizContinueBtn").style.display = "none";
+        const optsDiv = document.getElementById("quizOpts");
+        optsDiv.innerHTML = "";
+        quiz.opts.forEach((o) => {
+          const b = document.createElement("button");
+          b.className = "quiz-opt";
+          b.innerHTML =
+            '<span class="opt-label">' +
+            o.l +
+            "</span><span>" +
+            o.t +
+            '</span><span class="opt-pts">' +
+            o.s +
+            " pts</span>";
+          b.onclick = () => {
+            if (b.disabled) return;
+            document.querySelectorAll("#quizOpts .quiz-opt").forEach((x) => {
+              x.disabled = true;
+              x.classList.add("revealed");
+              const lbl = x.querySelector(".opt-label").textContent;
+              const opt = quiz.opts.find((y) => y.l === lbl);
+              if (opt) x.classList.add("pts-" + opt.s);
+            });
+            b.classList.add("chosen");
+            points += o.s;
+            cognitive += o.s;
+            care = Math.min(5, care + (o.s >= 20 ? 2 : 1));
+            if (o.s >= 20) caution = Math.min(5, caution + 1);
+            document.getElementById("labPoints").textContent = points;
+            const fb = document.getElementById("quizFeedback");
+            const tier = {
+              25: "tier-gold",
+              20: "tier-green",
+              15: "tier-blue",
+              10: "tier-plum",
+            };
+            fb.className = "quiz-feedback " + tier[o.s];
+            fb.textContent = quiz.fb[o.s];
+            fb.style.display = "block";
+            document.getElementById("quizContinueBtn").style.display = "block";
+            updateSidebar();
+          };
+          optsDiv.appendChild(b);
+        });
+      }
+      function closeQuiz() {
+        document.getElementById("quizOverlay").classList.remove("open");
+        const node = MAP_NODES[currentCP];
+        if (node.type === "end") {
+          setTimeout(() => showResult(), 200);
+        }
+      }
+
+      function renderRouteChips(target) {
+        const wrap = target
+          ? document.getElementById(target)
+          : document.getElementById("pathLog");
+        wrap.innerHTML = path
+          .map((p) => {
+            const d = MAP_NODES[p];
+            return (
+              '<span class="route-chip" style="background:' +
+              typeColor(d.type) +
+              ';">' +
+              d.icon +
+              " " +
+              d.label +
+              " ✓</span>"
+            );
+          })
+          .join("");
+      }
+
+      function updateSidebar() {
+        document.getElementById("scoreCognitive").textContent = cognitive;
+        document.getElementById("scoreCheckpoint").textContent = path.length;
+        document.getElementById("scoreCareLbl").textContent = care + "/5";
+        document.getElementById("barCare").style.width = (care / 5) * 100 + "%";
+        document.getElementById("scoreCautionLbl").textContent = caution + "/5";
+        document.getElementById("barCaution").style.width =
+          (caution / 5) * 100 + "%";
+      }
+
+      function tierFromPoints(pts) {
+        const pct = pts / 100;
+        if (pct >= 0.9) return { icon: "🏆", label: "RELAWAN CILIK BERBAKAT" };
+        if (pct >= 0.7) return { icon: "🌟", label: "PEMIMPIN TANGGUH" };
+        if (pct >= 0.5) return { icon: "🤝", label: "RELAWAN SIGAP" };
+        return { icon: "🌱", label: "RELAWAN CILIK PEMULA" };
+      }
+
+      function showResult() {
+        recordResult();
+        const title = document.getElementById("resultTitle");
+        const sub = document.getElementById("resultSub");
+        title.textContent = "Evakuasi Berhasil!";
+        const tier = tierFromPoints(points);
+        sub.textContent = tier.icon + " " + tier.label;
+
+        document.getElementById("resCognitive").textContent = cognitive;
+        document.getElementById("resCheckpoint").textContent = path.length;
+        document.getElementById("resCareLbl").textContent = care + "/5";
+        document.getElementById("resBarCare").style.width =
+          (care / 5) * 100 + "%";
+        document.getElementById("resCautionLbl").textContent = caution + "/5";
+        document.getElementById("resBarCaution").style.width =
+          (caution / 5) * 100 + "%";
+        renderRouteChips("resRoute");
+        showLabScreen("labScreenResult");
+      }
+
+      function resetSim(goIntro) {
+        currentCP = "sekolah";
+        path = ["sekolah"];
+        cognitive = 0;
+        care = 0;
+        caution = 0;
+        points = 0;
+        document.getElementById("labPoints").textContent = points;
+        const box = document.getElementById("narrativeBox");
+        box.innerHTML =
+          "<b>Sekolah:</b> " + SCENARIO_CONTENT[scenario].sekolah.narasi;
+        box.classList.remove("narrative-danger");
+        document.getElementById("quizOverlay").classList.remove("open");
+        document.getElementById("scenarioPill").textContent =
+          (SCENARIO_CONTENT[scenario].icon || "") +
+          " " +
+          SCENARIO_CONTENT[scenario].label.toUpperCase();
+        renderRouteChips();
+        updateSidebar();
+        renderStage();
+        if (goIntro === true) {
+          showLabScreen("labScreenMap");
+        }
+      }
+
+      function openDiagram() {
+        document.getElementById("diagramOverlay").classList.add("open");
+      }
+      function closeDiagram() {
+        document.getElementById("diagramOverlay").classList.remove("open");
+      }
+      document
+        .getElementById("diagramOverlay")
+        .addEventListener("click", (e) => {
+          if (e.target.id === "diagramOverlay") closeDiagram();
+        });
+
+      /* ==================================================================
+         DASHBOARD GURU — data hasil simulasi disimpan di localStorage
+         perangkat ini (prototipe, belum terhubung ke server sungguhan).
+      ================================================================== */
+      const RESULTS_KEY = "resqkit_hasil";
+      const SEEDED_KEY = "resqkit_seeded";
+      let guruFilter = "all";
+
+      function loadResults() {
+        try {
+          return JSON.parse(localStorage.getItem(RESULTS_KEY) || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+      function saveResults(arr) {
+        try {
+          localStorage.setItem(RESULTS_KEY, JSON.stringify(arr));
+        } catch (e) {}
+      }
+
+      function seedIfNeeded() {
+        try {
+          if (localStorage.getItem(SEEDED_KEY)) return;
+          const now = Date.now();
+          const seed = [
+            {
+              id: "seed1",
+              name: "Ayu Lestari",
+              scenario: "banjir",
+              mode: "web",
+              points: 92,
+              care: 5,
+              caution: 4,
+              route: ["sekolah", "rumah", "lapangan", "bukit", "puncak"],
+              time: new Date(now - 86400000 * 2).toISOString(),
+              isDemo: true,
+            },
+            {
+              id: "seed2",
+              name: "Bima Saputra",
+              scenario: "gempa",
+              mode: "web",
+              points: 58,
+              care: 3,
+              caution: 2,
+              route: ["sekolah", "sungai", "lapangan", "bukit", "puncak"],
+              time: new Date(now - 86400000 * 2 + 3600000).toISOString(),
+              isDemo: true,
+            },
+            {
+              id: "seed3",
+              name: "Citra Dewi",
+              scenario: "banjir",
+              mode: "tangible",
+              points: 75,
+              care: 4,
+              caution: 4,
+              route: ["sekolah", "rumah", "lapangan", "bukit", "puncak"],
+              time: new Date(now - 86400000).toISOString(),
+              isDemo: true,
+            },
+            {
+              id: "seed4",
+              name: "Dimas Putra",
+              scenario: "gempa",
+              mode: "web",
+              points: 45,
+              care: 2,
+              caution: 2,
+              route: ["sekolah", "lapangan", "sungai", "bukit", "puncak"],
+              time: new Date(now - 3600000 * 5).toISOString(),
+              isDemo: true,
+            },
+            {
+              id: "seed5",
+              name: "Eka Wulandari",
+              scenario: "banjir",
+              mode: "web",
+              points: 100,
+              care: 5,
+              caution: 5,
+              route: ["sekolah", "rumah", "lapangan", "bukit", "puncak"],
+              time: new Date(now - 3600000).toISOString(),
+              isDemo: true,
+            },
+          ].map((r) => ({
+            ...r,
+            checkpoint: r.route.length,
+            sungaiVisits: r.route.filter((p) => p === "sungai").length,
+          }));
+          saveResults(seed);
+          localStorage.setItem(SEEDED_KEY, "1");
+        } catch (e) {}
+      }
+
+      function recordResult() {
+        const nameInput = document.getElementById("studentNameInput");
+        const name =
+          ((nameInput && nameInput.value) || "").trim() || "Siswa (tanpa nama)";
+        const rec = {
+          id: "r" + Date.now() + Math.floor(Math.random() * 1000),
+          name: name,
+          scenario: scenario,
+          mode: mode,
+          points: points,
+          care: care,
+          caution: caution,
+          checkpoint: path.length,
+          sungaiVisits: path.filter((p) => p === "sungai").length,
+          route: path.slice(),
+          time: new Date().toISOString(),
+          isDemo: false,
+        };
+        const all = loadResults();
+        all.push(rec);
+        saveResults(all);
+      }
+
+      function escapeHtml(s) {
+        return (s || "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+
+      function formatTanggal(iso) {
+        try {
+          const d = new Date(iso);
+          return (
+            d.toLocaleDateString("id-ID", {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+            }) +
+            " " +
+            d.toLocaleTimeString("id-ID", {
+              hour: "2-digit",
+              minute: "2-digit",
+            })
+          );
+        } catch (e) {
+          return "-";
+        }
+      }
+
+      function setGuruFilter(f) {
+        guruFilter = f;
+        document
+          .querySelectorAll(".guru-filter-pill")
+          .forEach((p) => p.classList.toggle("active", p.dataset.f === f));
+        renderGuruDashboard();
+      }
+
+      function renderGuruDashboard() {
+        seedIfNeeded();
+        const all = loadResults();
+        const filtered =
+          guruFilter === "all"
+            ? all
+            : all.filter((r) => r.scenario === guruFilter);
+
+        const total = filtered.length;
+        const avg = total
+          ? Math.round(filtered.reduce((a, r) => a + r.points, 0) / total)
+          : 0;
+        const keSungai = filtered.filter((r) => r.sungaiVisits > 0).length;
+        document.getElementById("guruStatTotal").textContent = total;
+        document.getElementById("guruStatAvg").textContent = avg;
+        document.getElementById("guruStatSungai").textContent =
+          keSungai + " / " + total;
+        document.getElementById("guruStatScenario").textContent =
+          all.filter((r) => r.scenario === "banjir").length +
+          " · " +
+          all.filter((r) => r.scenario === "gempa").length;
+
+        const emptyBox = document.getElementById("guruEmpty");
+        const tableWrap = document.getElementById("guruTableWrap");
+        const tbody = document.getElementById("guruTableBody");
+
+        if (!filtered.length) {
+          emptyBox.style.display = "block";
+          tableWrap.style.display = "none";
+          return;
+        }
+        emptyBox.style.display = "none";
+        tableWrap.style.display = "block";
+
+        tbody.innerHTML = filtered
+          .slice()
+          .sort((a, b) => new Date(b.time) - new Date(a.time))
+          .map((r) => {
+            const tier = tierFromPoints(r.points);
+            return (
+              "<tr>" +
+              "<td>" +
+              escapeHtml(r.name) +
+              (r.isDemo
+                ? ' <span style="opacity:.55;font-size:.75em">(contoh)</span>'
+                : "") +
+              "</td>" +
+              '<td><span class="guru-badge-scenario badge-' +
+              r.scenario +
+              '">' +
+              (r.scenario === "banjir" ? "🌊 Banjir" : "🌋 Gempa") +
+              "</span></td>" +
+              "<td>" +
+              (r.mode === "tangible" ? "🔌 Arduino" : "🖱️ Digital") +
+              "</td>" +
+              "<td><b>" +
+              r.points +
+              "</b></td>" +
+              "<td>" +
+              r.checkpoint +
+              "</td>" +
+              "<td>" +
+              (r.sungaiVisits > 0
+                ? '<span class="guru-danger-flag">⚠️ ' +
+                  r.sungaiVisits +
+                  "x</span>"
+                : "—") +
+              "</td>" +
+              "<td>" +
+              tier.icon +
+              " " +
+              tier.label +
+              "</td>" +
+              '<td><button class="btn-detail" onclick="openStudentDetail(\'' +
+              r.id +
+              "')\">Detail</button></td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+      }
+
+      function openStudentDetail(id) {
+        const all = loadResults();
+        const r = all.find((x) => x.id === id);
+        if (!r) return;
+        document.getElementById("sdName").textContent = r.name;
+        document.getElementById("sdMeta").textContent =
+          (r.scenario === "banjir" ? "🌊 Banjir" : "🌋 Gempa") +
+          " · " +
+          (r.mode === "tangible" ? "Mode Arduino" : "Mode Digital") +
+          " · " +
+          formatTanggal(r.time);
+        document.getElementById("sdPoints").textContent = r.points;
+        document.getElementById("sdCheckpoint").textContent = r.checkpoint;
+        document.getElementById("sdCareLbl").textContent = r.care + "/5";
+        document.getElementById("sdBarCare").style.width =
+          (r.care / 5) * 100 + "%";
+        document.getElementById("sdCautionLbl").textContent = r.caution + "/5";
+        document.getElementById("sdBarCaution").style.width =
+          (r.caution / 5) * 100 + "%";
+        document.getElementById("sdRoute").innerHTML = r.route
+          .map((p) => {
+            const d = MAP_NODES[p];
+            return (
+              '<span class="route-chip" style="background:' +
+              typeColor(d.type) +
+              ';">' +
+              d.icon +
+              " " +
+              d.label +
+              " ✓</span>"
+            );
+          })
+          .join("");
+        document.getElementById("sdDangerNote").style.display =
+          r.sungaiVisits > 0 ? "block" : "none";
+        document.getElementById("studentDetailOverlay").classList.add("open");
+      }
+      function closeStudentDetail() {
+        document
+          .getElementById("studentDetailOverlay")
+          .classList.remove("open");
+      }
+      document
+        .getElementById("studentDetailOverlay")
+        .addEventListener("click", (e) => {
+          if (e.target.id === "studentDetailOverlay") closeStudentDetail();
+        });
+
+      function resetGuruData() {
+        if (
+          !window.confirm(
+            "Hapus semua data hasil simulasi siswa yang tercatat di perangkat ini? Data contoh tidak akan muncul lagi.",
+          )
+        )
+          return;
+        saveResults([]);
+        renderGuruDashboard();
+      }
+
+      updateAuthUI();
+      seedIfNeeded();
+      renderRouteChips();
+      updateSidebar();
+      renderStage();
+    </script>
+  </body>
+</html>
